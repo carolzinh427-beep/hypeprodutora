@@ -67,10 +67,10 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-gradient">
-              Redes Sociais ao Vivo
+              DJ CR Sheik nas Redes
             </h2>
             <p className="text-sm text-sheik-muted max-w-md">
-              Acompanhe o feed oficial do Instagram e a conta ao vivo no TikTok diretamente aqui, com atualizações automáticas.
+              Acompanhe os bastidores, shows e lançamentos de DJ CR Sheik direto pelo Instagram e TikTok oficiais.
             </p>
           </div>
         </Reveal>

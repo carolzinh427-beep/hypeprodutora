@@ -11,31 +11,28 @@ export const defaultSiteConfig: SiteConfig = {
     shortName: "CR SHEIK",
     handle: "@crsheikdj",
     logoUrl: null,
-    tagline: "Media Kit & Booking Oficial",
-    origin: "Espírito Santo • 027 / 028",
+    tagline: "Gestão e Produção • Hype Entretenimento",
+    origin: "Hype Entretenimento • Espírito Santo",
     genres: ["Funk Capixaba", "Ritmada", "Megas", "Open Format", "Baile"],
   },
   hero: {
     imageUrl: "/images/crsheik/hero-decks.jpg",
     imageAlt: "DJ CR Sheik comandando as pick-ups ao vivo no palco com microfone e público atrás",
-    eyebrow: "Media Kit Oficial • Booking Aberto",
+    eyebrow: "Media Kit Oficial • Hype Entretenimento",
     headline: "DJ CR SHEIK",
     subheadline:
-      "Energia de palco, batida marcante e presença que transforma qualquer pista em baile inesquecível no Espírito Santo e pelo Brasil.",
+      "Produções autorais, sets marcantes e shows sob gestão e produção oficial da Hype Entretenimento.",
     primaryCtaLabel: "Contratar Show",
     secondaryCtaLabel: "Ouvir Agora",
   },
   bio: {
     imageUrl: "/images/crsheik/stage-mic.jpg",
     imageAlt: "DJ CR Sheik com o microfone no palco durante apresentação ao vivo",
-    title: "Pressão de pista do início ao fim",
-    lead: "Natural do Espírito Santo, DJ CR Sheik une técnica nas pick-ups, leitura de pista afiada e lançamentos que dominam o funk capixaba.",
-    paragraphs: [
-      "Com produções próprias, sets explosivos e forte presença no microfone, DJ CR Sheik entrega um show pensado para manter o público conectado do primeiro beat ao encerramento.",
-      "Do clube fechado aos grandes festivais e eventos open air, o repertório transita entre seus lançamentos autorais, megas, ritmadas e grandes hits que incendeiam qualquer pista.",
-    ],
+    title: "Sobre DJ CR Sheik",
+    lead: "Com produções próprias, sets explosivos e forte presença no microfone, DJ CR Sheik entrega um show pensado para manter o público conectado do primeiro beat ao encerramento.",
+    paragraphs: [],
     highlights: [
-      { label: "Origem", value: "Espírito Santo" },
+      { label: "Produtora", value: "Hype Entretenimento" },
       { label: "Formato", value: "Show DJ + MC" },
       { label: "Catálogo", value: "Spotify, YouTube & SoundCloud" },
       { label: "Agenda", value: "Shows & Festivais" },
@@ -102,9 +99,9 @@ export const defaultSiteConfig: SiteConfig = {
     soundcloudUrl: "https://on.soundcloud.com/UZyUfwplzqaSieSo5U",
   },
   stats: {
-    title: "Números que falam pela pista",
+    title: "Alcance do DJ CR Sheik",
     subtitle:
-      "Alcance orgânico e presença digital que conectam DJ CR Sheik a milhares de fãs nas plataformas e redes sociais.",
+      "Números reais de DJ CR Sheik e da Hype Entretenimento nas plataformas de streaming e redes sociais.",
     items: [
       {
         id: "seguidores",
@@ -135,15 +132,15 @@ export const defaultSiteConfig: SiteConfig = {
   presskit: {
     driveUrl:
       "https://drive.google.com/drive/folders/1ktLee6szeVgzFlTTNueiQ8X4DvMbt-3o",
-    title: "Press Kit Oficial",
+    title: "Press Kit DJ CR Sheik",
     description:
-      "Pasta oficial no Google Drive com fotos em alta resolução, logos em vetor/PNG, releases, rider técnico e materiais prontos para divulgação de eventos e imprensa.",
+      "Material oficial organizado pela Hype Entretenimento com fotos em alta resolução, logos, rider técnico e arquivos prontos para divulgação dos shows do DJ CR Sheik.",
     coverImageUrl: "/images/crsheik/studio-portrait.jpg",
     includedItems: [
-      "Fotos profissionais em alta resolução (palco e estúdio)",
+      "Fotos oficiais do DJ CR Sheik em alta resolução",
       "Logotipos oficiais em PNG transparente e vetor",
-      "Rider técnico e mapa de palco atualizados",
-      "Material pronto para artes de divulgação e banners",
+      "Rider técnico e mapa de palco da produção Hype",
+      "Material pronto para artes e divulgação de eventos",
     ],
   },
   gallery: [
@@ -173,35 +170,35 @@ export const defaultSiteConfig: SiteConfig = {
     enabled: true,
     imageUrl: "/images/crsheik/editorial-green.jpg",
     imageAlt: "Foto editorial oficial de DJ CR Sheik",
-    emptyTitle: "Agenda aberta para novas datas",
+    emptyTitle: "Datas abertas pela Hype Entretenimento",
     emptyDescription:
-      "As próximas datas confirmadas serão publicadas diretamente pelo painel administrativo. Para verificar disponibilidade de agenda para seu evento ou casa de shows, fale direto com a equipe comercial.",
+      "Consulte a disponibilidade de agenda do DJ CR Sheik para sua cidade, casa de shows ou festival diretamente com a equipe comercial da Hype Entretenimento.",
     shows: [],
   },
   booking: {
-    title: "Contrate DJ CR SHEIK",
+    title: "Contrate DJ CR Sheik",
     subtitle:
-      "Atendimento direto para shows, festivais, formaturas, eventos corporativos e campanhas publicitárias.",
+      "Booking oficial pela Hype Entretenimento para shows, festivais, eventos privados e publicidade.",
     contacts: [
       {
         id: "bruno-mineiro",
         name: "Bruno Mineiro",
-        role: "Booking & Shows",
+        role: "Booking • Hype Entretenimento",
         phoneDisplay: "(27) 99501-9111",
         whatsappNumber: "5527995019111",
         whatsappUrl: "https://wa.me/5527995019111",
         defaultMessage:
-          "Olá Bruno! Vim pelo site oficial do DJ CR Sheik e gostaria de consultar agenda e valores para show.",
+          "Olá Bruno! Vim pelo site oficial do DJ CR Sheik (Hype Entretenimento) e gostaria de consultar agenda e valores para show.",
       },
       {
         id: "hugo-santos",
         name: "Hugo Santos",
-        role: "Booking & Comercial",
+        role: "Comercial • Hype Entretenimento",
         phoneDisplay: "(27) 99772-0723",
         whatsappNumber: "5527997720723",
         whatsappUrl: "https://wa.me/5527997720723",
         defaultMessage:
-          "Olá Hugo! Vim pelo site oficial do DJ CR Sheik e gostaria de consultar disponibilidade de data para evento.",
+          "Olá Hugo! Vim pelo site oficial do DJ CR Sheik (Hype Entretenimento) e gostaria de consultar disponibilidade de data para evento.",
       },
     ],
   },

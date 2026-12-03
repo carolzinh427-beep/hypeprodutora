@@ -43,16 +43,18 @@ export default function BioSection({ config }: BioSectionProps) {
               {bio.lead}
             </p>
 
-            <div className="space-y-4">
-              {bio.paragraphs.map((p, idx) => (
-                <p
-                  key={idx}
-                  className="text-sm sm:text-base text-sheik-muted leading-relaxed"
-                >
-                  {p}
-                </p>
-              ))}
-            </div>
+            {bio.paragraphs.length > 0 && (
+              <div className="space-y-4">
+                {bio.paragraphs.map((p, idx) => (
+                  <p
+                    key={idx}
+                    className="text-sm sm:text-base text-sheik-muted leading-relaxed"
+                  >
+                    {p}
+                  </p>
+                ))}
+              </div>
+            )}
 
             {/* Ações Diretas */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-3">

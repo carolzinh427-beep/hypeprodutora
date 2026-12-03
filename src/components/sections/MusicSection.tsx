@@ -38,10 +38,10 @@ export default function MusicSection({ config }: MusicSectionProps) {
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-gradient">
-              Música, Sets & Vídeos
+              Ouça DJ CR Sheik
             </h2>
             <p className="text-sm text-sheik-muted max-w-md">
-              Dê o play direto nos players oficiais do Spotify, Playlist do DJ CR Sheik, YouTube e Sets no SoundCloud sem sair da página.
+              Dê o play nos lançamentos oficiais de DJ CR Sheik no Spotify, na Playlist do DJ CR Sheik, no YouTube e nos Sets do SoundCloud.
             </p>
           </div>
         </Reveal>
