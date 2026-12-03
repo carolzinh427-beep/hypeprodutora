@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "gsap": "^3.15.1",
     "next": "14.2.15",
     "qrcode": "^1.5.4",
     "react": "^18",
