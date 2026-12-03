@@ -38,10 +38,10 @@ export default function MusicSection({ config }: MusicSectionProps) {
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-gradient">
-              Ouça DJ CR Sheik
+              Música, Sets & Vídeos
             </h2>
             <p className="text-sm text-sheik-muted max-w-md">
-              Dê o play nos lançamentos oficiais de DJ CR Sheik no Spotify, na Playlist do DJ CR Sheik, no YouTube e nos Sets do SoundCloud.
+              Dê o play nos lançamentos oficiais no Spotify, na Playlist Oficial, no YouTube e nos Sets do SoundCloud.
             </p>
           </div>
         </Reveal>
@@ -79,13 +79,13 @@ export default function MusicSection({ config }: MusicSectionProps) {
               <button
                 type="button"
                 onClick={() => setSpotifyTab("playlist")}
-                className={`px-2.5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all duration-300 ${
+                className={`px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
                   spotifyTab === "playlist"
                     ? "bg-sheik-gradient text-sheik-black shadow-glow"
                     : "bg-sheik-card border border-sheik-purple/40 text-sheik-muted"
                 }`}
               >
-                Playlist DJ CR Sheik
+                Playlist Oficial
               </button>
             </div>
           </div>

@@ -47,7 +47,7 @@ export default function Header({ config }: HeaderProps) {
           <a
             href="#inicio"
             className="focus-visible:outline-sheik-cyan shrink-0 transition-transform duration-300 hover:scale-[1.02]"
-            aria-label={`${config.brand.artistName} — Início`}
+            aria-label={`${config.brand.producerName} — Início`}
           >
             <BrandLogo brand={config.brand} size="md" />
           </a>

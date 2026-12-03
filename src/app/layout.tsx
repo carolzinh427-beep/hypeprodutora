@@ -27,10 +27,10 @@ const sairaCondensed = Saira_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: `${defaultSiteConfig.brand.artistName} | ${defaultSiteConfig.brand.tagline}`,
+  title: `${defaultSiteConfig.brand.producerName} | ${defaultSiteConfig.brand.artistName}`,
   description: defaultSiteConfig.hero.subheadline,
   openGraph: {
-    title: `${defaultSiteConfig.brand.artistName} | ${defaultSiteConfig.brand.tagline}`,
+    title: `${defaultSiteConfig.brand.producerName} | ${defaultSiteConfig.brand.artistName}`,
     description: defaultSiteConfig.hero.subheadline,
     images: [defaultSiteConfig.hero.imageUrl],
   },

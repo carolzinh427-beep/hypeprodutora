@@ -33,7 +33,7 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
     },
     {
       name: "Spotify",
-      handle: "DJ CR SHEIK",
+      handle: "Hype Entretenimento",
       href: socials.spotifyUrl,
       Icon: SpotifyIcon,
     },
@@ -67,10 +67,10 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-gradient">
-              DJ CR Sheik nas Redes
+              Redes Sociais ao Vivo
             </h2>
             <p className="text-sm text-sheik-muted max-w-md">
-              Acompanhe os bastidores, shows e lançamentos de DJ CR Sheik direto pelo Instagram e TikTok oficiais.
+              Acompanhe os bastidores, shows e lançamentos da Hype Entretenimento direto pelo Instagram e TikTok oficiais.
             </p>
           </div>
         </Reveal>

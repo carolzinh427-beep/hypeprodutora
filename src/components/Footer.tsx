@@ -95,7 +95,7 @@ export default function Footer({ config }: FooterProps) {
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sheik-subtle">
           <span>
-            © {year} {config.brand.artistName}. Todos os direitos reservados.
+            © {year} {config.brand.producerName}. Todos os direitos reservados.
           </span>
           <span className="font-mono text-sheik-muted">
             {config.brand.handle}

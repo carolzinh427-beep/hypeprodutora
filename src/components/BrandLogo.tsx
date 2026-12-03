@@ -7,39 +7,40 @@ interface BrandLogoProps {
 }
 
 export default function BrandLogo({ brand, size = "md" }: BrandLogoProps) {
-  if (brand.logoUrl) {
-    const dimensions =
-      size === "sm"
-        ? { width: 110, height: 34, className: "h-7 w-auto" }
-        : size === "lg"
-        ? { width: 180, height: 54, className: "h-12 w-auto" }
-        : { width: 140, height: 42, className: "h-9 w-auto" };
-
-    return (
-      <Image
-        src={brand.logoUrl}
-        alt={brand.artistName}
-        width={dimensions.width}
-        height={dimensions.height}
-        className={`${dimensions.className} object-contain`}
-        priority
-      />
-    );
-  }
-
-  const textClasses =
+  const imgClasses =
     size === "sm"
-      ? "text-base tracking-tight"
+      ? "h-8 w-auto"
       : size === "lg"
-      ? "text-2xl sm:text-3xl tracking-tight"
-      : "text-lg sm:text-xl tracking-tight";
+      ? "h-14 w-auto"
+      : "h-10 sm:h-11 w-auto";
+
+  const titleClasses =
+    size === "sm"
+      ? "text-xs"
+      : size === "lg"
+      ? "text-lg sm:text-xl"
+      : "text-xs sm:text-sm";
 
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 font-black uppercase text-sheik-text ${textClasses}`}
-    >
-      <span className="text-sheik-gradient">DJ</span>
-      <span>CR SHEIK</span>
+    <span className="inline-flex items-center gap-2.5">
+      {brand.logoUrl && (
+        <Image
+          src={brand.logoUrl}
+          alt={brand.producerName}
+          width={90}
+          height={78}
+          className={`${imgClasses} object-contain shrink-0`}
+          priority
+        />
+      )}
+      <span
+        className={`flex flex-col leading-none font-black uppercase tracking-tight text-sheik-text ${titleClasses}`}
+      >
+        <span className="text-sheik-gradient">Hype</span>
+        <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.18em] text-sheik-muted mt-0.5">
+          Entretenimento
+        </span>
+      </span>
     </span>
   );
 }

@@ -45,12 +45,13 @@ export interface ShowDate {
 
 export interface SiteConfig {
   brand: {
+    producerName: string;
     artistName: string;
     shortName: string;
     handle: string;
     /**
-     * Caminho da imagem da logo (ex: "/images/crsheik/logo.png").
-     * Quando nulo, exibe a marca tipográfica oficial. Pronto para troca via Painel ADM.
+     * Caminho da imagem da logo (ex: "/images/hype-logo.png").
+     * Pronto para troca via Painel ADM.
      */
     logoUrl: string | null;
     tagline: string;
