@@ -5,6 +5,7 @@ import BioSection from "@/components/sections/BioSection";
 import MusicSection from "@/components/sections/MusicSection";
 import LiveSocialsSection from "@/components/sections/LiveSocialsSection";
 import StatsSection from "@/components/sections/StatsSection";
+import LabelSection from "@/components/sections/LabelSection";
 import PressKitSection from "@/components/sections/PressKitSection";
 import AgendaSection from "@/components/sections/AgendaSection";
 import BookingSection from "@/components/sections/BookingSection";
@@ -27,6 +28,8 @@ export default function HomePage() {
       <SectionDivider from="#080B14" to="#0D1221" variant="curve" flip />
       <StatsSection config={config} />
       <SectionDivider from="#0D1221" to="#080B14" variant="slant" flip />
+      <LabelSection config={config} />
+      <SectionDivider from="#080B14" to="#080B14" variant="curve" />
       <PressKitSection config={config} />
       <SectionDivider from="#080B14" to="#0D1221" variant="wave" />
       <AgendaSection config={config} />

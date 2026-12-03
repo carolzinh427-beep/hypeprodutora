@@ -26,16 +26,17 @@ export default function BrandLogo({
       ? "text-lg sm:text-xl"
       : "text-sm sm:text-base";
 
+  const logoSrc =
+    variant === "artist" ? brand.artistLogoUrl : brand.logoUrl;
+
   return (
     <span className="inline-flex items-center gap-2.5">
-      {brand.logoUrl && (
+      {logoSrc && (
         <Image
-          src={brand.logoUrl}
-          alt={
-            variant === "artist" ? brand.artistName : brand.producerName
-          }
-          width={90}
-          height={78}
+          src={logoSrc}
+          alt={variant === "artist" ? brand.artistName : brand.producerName}
+          width={variant === "artist" ? 538 : 90}
+          height={variant === "artist" ? 414 : 78}
           className={`${imgClasses} object-contain shrink-0`}
           priority
         />

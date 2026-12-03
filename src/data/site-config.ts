@@ -12,6 +12,7 @@ export const defaultSiteConfig: SiteConfig = {
     shortName: "HYPE",
     handle: "@crsheikdj",
     logoUrl: "/images/hype-logo.png",
+    artistLogoUrl: "/images/dj-cr-sheik-logo.png",
     tagline: "Produtora de Eventos & Gestão Artística",
     origin: "Hype Entretenimento • Espírito Santo",
     genres: ["Funk Capixaba", "Ritmada", "Megas", "Open Format", "Baile"],
@@ -131,6 +132,16 @@ export const defaultSiteConfig: SiteConfig = {
         label: "de impressões nas redes sociais",
       },
     ],
+  },
+  label: {
+    title: "CR Sheik Convida",
+    handle: "@crsheikconvida",
+    instagramUrl:
+      "https://www.instagram.com/crsheikconvida?hvrq=MWw5eW1vMGtmemdqZQ==",
+    highlightNumber: "+ de 2 mil",
+    highlightLabel: "pessoas já fizeram parte dessa experiência",
+    description:
+      "A label e turnê própria do DJ CR Sheik que reúne convidados especiais, estrutura de alto impacto e uma pista conectada do início ao fim — levando a energia única de cada edição por onde passa.",
   },
   presskit: {
     driveUrl:

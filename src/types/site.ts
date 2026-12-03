@@ -54,6 +54,7 @@ export interface SiteConfig {
      * Pronto para troca via Painel ADM.
      */
     logoUrl: string | null;
+    artistLogoUrl: string;
     tagline: string;
     origin: string;
     genres: string[];
@@ -108,6 +109,14 @@ export interface SiteConfig {
     title: string;
     subtitle: string;
     items: StatItem[];
+  };
+  label: {
+    title: string;
+    handle: string;
+    instagramUrl: string;
+    highlightNumber: string;
+    highlightLabel: string;
+    description: string;
   };
   presskit: {
     driveUrl: string;
