@@ -88,6 +88,7 @@ export interface SiteConfig {
     spotifyPlaylistTitle: string;
     soundcloudUrl: string;
     soundcloudApiUserUrl: string;
+    youtubeChannelId: string;
     youtubeChannelUrl: string;
     youtubeHandle: string;
     youtubeVideos: YoutubeTrack[];

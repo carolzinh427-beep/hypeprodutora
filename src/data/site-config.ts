@@ -51,9 +51,10 @@ export const defaultSiteConfig: SiteConfig = {
     spotifyPlaylistEmbedUrl:
       "https://open.spotify.com/embed/playlist/522MXWZ3pHSPf21zWH9bsi?utm_source=generator&si=d7b00d4a319942fc",
     spotifyPlaylistTitle: "Playlist Oficial",
-    soundcloudUrl: "https://on.soundcloud.com/UZyUfwplzqaSieSo5U",
+    soundcloudUrl: "https://soundcloud.com/crsheikdj",
     soundcloudApiUserUrl: "https://api.soundcloud.com/users/627041562",
-    youtubeChannelUrl: "https://youtube.com/@djcrsheik?si=pg5xn02wF536kqhY",
+    youtubeChannelId: "UCUjYDu-FFKkUjrsgLs71ZnA",
+    youtubeChannelUrl: "https://www.youtube.com/channel/UCUjYDu-FFKkUjrsgLs71ZnA",
     youtubeHandle: "@djcrsheik",
     youtubeVideos: [
       {
@@ -94,10 +95,10 @@ export const defaultSiteConfig: SiteConfig = {
     instagramElfsightAppId: "e62440b5-973d-4065-b96b-e79014719683",
     tiktokUrl: "https://www.tiktok.com/@crsheikdj?_r=1&_t=ZS-9BtQEYILICg",
     tiktokHandle: "crsheikdj",
-    youtubeUrl: "https://youtube.com/@djcrsheik?si=pg5xn02wF536kqhY",
+    youtubeUrl: "https://www.youtube.com/channel/UCUjYDu-FFKkUjrsgLs71ZnA",
     spotifyUrl:
       "https://open.spotify.com/artist/2Qi7Th9sy3Js0cY3lVbM2V?si=WhShSRY9QJGjaWW31O_OrQ&utm_source=copy-link",
-    soundcloudUrl: "https://on.soundcloud.com/UZyUfwplzqaSieSo5U",
+    soundcloudUrl: "https://soundcloud.com/crsheikdj",
   },
   stats: {
     title: "Alcance & Números",
