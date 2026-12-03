@@ -42,12 +42,9 @@ export default function BrandLogo({
       )}
       {variant === "artist" ? (
         <span
-          className={`flex flex-col leading-none font-black uppercase tracking-tight text-sheik-text ${titleClasses}`}
+          className={`leading-none font-black uppercase tracking-tight text-sheik-gradient ${titleClasses}`}
         >
-          <span className="text-sheik-gradient">{brand.artistName}</span>
-          <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.18em] text-sheik-muted mt-0.5">
-            {brand.producerName}
-          </span>
+          {brand.artistName}
         </span>
       ) : (
         <span
