@@ -38,7 +38,7 @@ export default function BrandLogo({ brand, size = "md" }: BrandLogoProps) {
     <span
       className={`inline-flex items-center gap-1.5 font-black uppercase text-sheik-text ${textClasses}`}
     >
-      <span className="text-sheik-accent">DJ</span>
+      <span className="text-sheik-gradient">DJ</span>
       <span>CR SHEIK</span>
     </span>
   );

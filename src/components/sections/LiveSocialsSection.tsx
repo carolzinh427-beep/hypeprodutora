@@ -9,6 +9,7 @@ import {
   TikTokIcon,
   YouTubeIcon,
 } from "../SocialIcons";
+import Reveal from "../Reveal";
 
 interface LiveSocialsSectionProps {
   config: SiteConfig;
@@ -22,35 +23,30 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
       name: "Instagram",
       handle: `@${socials.instagramHandle}`,
       href: socials.instagramUrl,
-      accent: "from-[#F58529] via-[#DD2A7B] to-[#8134AF]",
       Icon: InstagramIcon,
     },
     {
       name: "TikTok",
       handle: `@${socials.tiktokHandle}`,
       href: socials.tiktokUrl,
-      accent: "from-[#25F4EE] to-[#FE2C55]",
       Icon: TikTokIcon,
     },
     {
       name: "Spotify",
       handle: "DJ CR SHEIK",
       href: socials.spotifyUrl,
-      accent: "from-[#1DB954] to-[#169C46]",
       Icon: SpotifyIcon,
     },
     {
       name: "YouTube",
       handle: config.media.youtubeHandle,
       href: socials.youtubeUrl,
-      accent: "from-[#FF0000] to-[#B91C1C]",
       Icon: YouTubeIcon,
     },
     {
       name: "SoundCloud",
       handle: "crsheikdj",
       href: socials.soundcloudUrl,
-      accent: "from-[#FF5500] to-[#FF8800]",
       Icon: SoundCloudIcon,
     },
   ];
@@ -58,163 +54,174 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
   return (
     <section
       id="redes"
-      className="py-16 sm:py-24 bg-sheik-black border-t border-sheik-border relative overflow-hidden"
+      className="py-16 sm:py-24 bg-sheik-black border-t border-sheik-purple/25 relative overflow-hidden"
     >
       <Script src="https://elfsightcdn.com/platform.js" strategy="lazyOnload" />
       <Script src="https://www.tiktok.com/embed.js" strategy="lazyOnload" />
 
-      <div className="absolute top-1/4 -left-24 w-80 h-80 rounded-full bg-[#DD2A7B]/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-24 w-80 h-80 rounded-full bg-sheik-cyan/10 blur-[120px] pointer-events-none" />
+      <div className="animate-glow-breathe absolute top-1/4 -left-24 w-80 h-80 rounded-full bg-sheik-purple/15 blur-[120px] pointer-events-none" />
+      <div className="animate-glow-breathe absolute bottom-1/4 -right-24 w-80 h-80 rounded-full bg-sheik-cyan/12 blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Cabeçalho limpo sem tag acima */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-text">
-            Redes Sociais ao Vivo
-          </h2>
-          <p className="text-sm text-sheik-muted max-w-md">
-            Acompanhe o feed oficial do Instagram e a conta ao vivo no TikTok diretamente aqui, com atualizações automáticas.
-          </p>
-        </div>
+        {/* Cabeçalho */}
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-gradient">
+              Redes Sociais ao Vivo
+            </h2>
+            <p className="text-sm text-sheik-muted max-w-md">
+              Acompanhe o feed oficial do Instagram e a conta ao vivo no TikTok diretamente aqui, com atualizações automáticas.
+            </p>
+          </div>
+        </Reveal>
 
         {/* BLOCO 1: INSTAGRAM AO VIVO (Elfsight Feed Oficial) */}
-        <div className="rounded-[28px] bg-sheik-card border border-sheik-border overflow-hidden shadow-2xl">
-          <div className="px-4 sm:px-6 py-4 bg-sheik-surface border-b border-sheik-border flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white flex items-center justify-center shrink-0">
-                <InstagramIcon className="w-4 h-4" />
-              </span>
-              <div className="min-w-0">
-                <span className="text-sm sm:text-base font-bold text-sheik-text block truncate">
-                  @{socials.instagramHandle}
+        <Reveal delayMs={80}>
+          <div className="rounded-[28px] bg-sheik-card border border-sheik-purple/45 overflow-hidden shadow-glow-purple transition-all duration-300 hover:border-sheik-cyan/50">
+            <div className="px-4 sm:px-6 py-4 bg-sheik-surface border-b border-sheik-purple/30 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-9 h-9 rounded-full bg-sheik-gradient text-sheik-black flex items-center justify-center shrink-0">
+                  <InstagramIcon className="w-4 h-4" />
                 </span>
-                <span className="text-xs text-sheik-subtle block">
-                  Instagram Oficial
-                </span>
+                <div className="min-w-0">
+                  <span className="text-sm sm:text-base font-bold text-sheik-text block truncate">
+                    @{socials.instagramHandle}
+                  </span>
+                  <span className="text-xs text-sheik-subtle block">
+                    Instagram Oficial
+                  </span>
+                </div>
               </div>
+
+              <a
+                href={socials.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-full bg-sheik-gradient text-sheik-black text-[11px] font-extrabold uppercase tracking-wider shrink-0 hover:scale-[1.03] transition-transform"
+              >
+                Seguir no Instagram
+              </a>
             </div>
 
-            <a
-              href={socials.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white text-[11px] font-bold uppercase tracking-wider shrink-0 hover:opacity-90 transition-opacity"
-            >
-              Seguir no Instagram
-            </a>
-          </div>
+            <div className="p-3 sm:p-6 bg-sheik-black/45 min-h-[320px] w-full overflow-x-hidden">
+              <div
+                className={`elfsight-app-${socials.instagramElfsightAppId}`}
+                data-elfsight-app-lazy=""
+              />
+            </div>
 
-          <div className="p-3 sm:p-6 bg-sheik-black/40 min-h-[320px] w-full overflow-x-hidden">
-            <div
-              className={`elfsight-app-${socials.instagramElfsightAppId}`}
-              data-elfsight-app-lazy=""
-            />
+            <div className="px-4 sm:px-6 py-3 bg-sheik-surface border-t border-sheik-purple/30 flex items-center justify-between gap-3 text-xs">
+              <span className="text-sheik-subtle">
+                Publicações sincronizadas direto do @{socials.instagramHandle}
+              </span>
+              <a
+                href={socials.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-sheik-cyan hover:text-sheik-mint transition-colors shrink-0"
+              >
+                Abrir no App →
+              </a>
+            </div>
           </div>
-
-          <div className="px-4 sm:px-6 py-3 bg-sheik-surface border-t border-sheik-border flex items-center justify-between gap-3 text-xs">
-            <span className="text-sheik-subtle">
-              Publicações sincronizadas direto do @{socials.instagramHandle}
-            </span>
-            <a
-              href={socials.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-sheik-accent hover:underline shrink-0"
-            >
-              Abrir no App →
-            </a>
-          </div>
-        </div>
+        </Reveal>
 
         {/* BLOCO 2: TIKTOK AO VIVO (Creator Embed Oficial) */}
-        <div className="rounded-[28px] bg-sheik-card border border-sheik-border overflow-hidden shadow-2xl">
-          <div className="px-4 sm:px-6 py-4 bg-sheik-surface border-b border-sheik-border flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="w-9 h-9 rounded-full bg-sheik-black border border-white/20 text-white flex items-center justify-center shrink-0">
-                <TikTokIcon className="w-4 h-4" />
-              </span>
-              <div className="min-w-0">
-                <span className="text-sm sm:text-base font-bold text-sheik-text block truncate">
-                  @{socials.tiktokHandle}
+        <Reveal delayMs={140}>
+          <div className="rounded-[28px] bg-sheik-card border border-sheik-purple/45 overflow-hidden shadow-glow-purple transition-all duration-300 hover:border-sheik-cyan/50">
+            <div className="px-4 sm:px-6 py-4 bg-sheik-surface border-b border-sheik-purple/30 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-9 h-9 rounded-full bg-sheik-gradient text-sheik-black flex items-center justify-center shrink-0">
+                  <TikTokIcon className="w-4 h-4" />
                 </span>
-                <span className="text-xs text-sheik-subtle block">
-                  TikTok Oficial
-                </span>
+                <div className="min-w-0">
+                  <span className="text-sm sm:text-base font-bold text-sheik-text block truncate">
+                    @{socials.tiktokHandle}
+                  </span>
+                  <span className="text-xs text-sheik-subtle block">
+                    TikTok Oficial
+                  </span>
+                </div>
               </div>
+
+              <a
+                href={socials.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-full bg-sheik-gradient text-sheik-black text-[11px] font-extrabold uppercase tracking-wider shrink-0 hover:scale-[1.03] transition-transform"
+              >
+                Seguir no TikTok
+              </a>
             </div>
 
-            <a
-              href={socials.tiktokUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full bg-[#FE2C55] text-white text-[11px] font-bold uppercase tracking-wider shrink-0 hover:bg-[#e5264c] transition-colors"
-            >
-              Seguir no TikTok
-            </a>
-          </div>
-
-          <div className="p-3 sm:p-6 bg-[#121212] flex justify-center overflow-x-hidden">
-            <blockquote
-              className="tiktok-embed"
-              cite={`https://www.tiktok.com/@${socials.tiktokHandle}`}
-              data-unique-id={socials.tiktokHandle}
-              data-embed-type="creator"
-              style={{ maxWidth: "780px", minWidth: "288px", width: "100%", margin: 0 }}
-            >
-              <section>
-                <a
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href={`https://www.tiktok.com/@${socials.tiktokHandle}?refer=creator_embed`}
-                  className="text-sm font-bold text-sheik-text hover:text-sheik-accent"
-                >
-                  @{socials.tiktokHandle}
-                </a>
-              </section>
-            </blockquote>
-          </div>
-
-          <div className="px-4 sm:px-6 py-3 bg-sheik-surface border-t border-sheik-border flex items-center justify-between gap-3 text-xs">
-            <span className="text-sheik-subtle">
-              Vídeos e perfil direto do TikTok oficial
-            </span>
-            <a
-              href={socials.tiktokUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-sheik-accent hover:underline shrink-0"
-            >
-              Abrir no App →
-            </a>
-          </div>
-        </div>
-
-        {/* Barra de Acesso Direto a Todas as 5 Plataformas */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-2">
-          {allSocialCards.map(({ name, handle, href, accent, Icon }) => (
-            <a
-              key={name}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group p-4 rounded-2xl bg-sheik-card border border-sheik-border hover:border-white/30 transition-all flex items-center gap-3"
-            >
-              <span
-                className={`w-10 h-10 rounded-xl bg-gradient-to-br ${accent} text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform`}
+            <div className="p-3 sm:p-6 bg-sheik-black/70 flex justify-center overflow-x-hidden">
+              <blockquote
+                className="tiktok-embed"
+                cite={`https://www.tiktok.com/@${socials.tiktokHandle}`}
+                data-unique-id={socials.tiktokHandle}
+                data-embed-type="creator"
+                style={{
+                  maxWidth: "780px",
+                  minWidth: "288px",
+                  width: "100%",
+                  margin: 0,
+                }}
               >
-                <Icon className="w-5 h-5" />
+                <section>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={`https://www.tiktok.com/@${socials.tiktokHandle}?refer=creator_embed`}
+                    className="text-sm font-bold text-sheik-text hover:text-sheik-cyan"
+                  >
+                    @{socials.tiktokHandle}
+                  </a>
+                </section>
+              </blockquote>
+            </div>
+
+            <div className="px-4 sm:px-6 py-3 bg-sheik-surface border-t border-sheik-purple/30 flex items-center justify-between gap-3 text-xs">
+              <span className="text-sheik-subtle">
+                Vídeos e perfil direto do TikTok oficial
               </span>
-              <div className="min-w-0">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-sheik-text block truncate">
-                  {name}
+              <a
+                href={socials.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-sheik-cyan hover:text-sheik-mint transition-colors shrink-0"
+              >
+                Abrir no App →
+              </a>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Barra de Acesso Direto às 5 Plataformas (100% na paleta oficial) */}
+        <Reveal delayMs={180}>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-2">
+            {allSocialCards.map(({ name, handle, href, Icon }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-4 rounded-2xl bg-sheik-card border border-sheik-purple/40 hover:border-sheik-cyan hover:-translate-y-1 hover:shadow-glow transition-all duration-300 flex items-center gap-3"
+              >
+                <span className="w-10 h-10 rounded-xl bg-sheik-purple/20 border border-sheik-purple/40 text-sheik-cyan group-hover:bg-sheik-gradient group-hover:text-sheik-black group-hover:border-transparent flex items-center justify-center shrink-0 transition-all duration-300">
+                  <Icon className="w-5 h-5" />
                 </span>
-                <span className="text-[11px] font-mono text-sheik-muted block truncate">
-                  {handle}
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
+                <div className="min-w-0">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-sheik-text block truncate">
+                    {name}
+                  </span>
+                  <span className="text-[11px] font-mono text-sheik-muted block truncate">
+                    {handle}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
