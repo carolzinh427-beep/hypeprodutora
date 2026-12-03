@@ -64,6 +64,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
+      <head>
+        <link
+          rel="preload"
+          href="/videos/mobile-preloader.mp4"
+          as="video"
+          type="video/mp4"
+          media="(max-width: 767px)"
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${graduate.variable} antialiased bg-sheik-black text-sheik-text min-h-screen flex flex-col`}
       >
