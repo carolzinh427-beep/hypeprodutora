@@ -57,7 +57,6 @@ export default function Footer({ config }: FooterProps) {
               <li><a href="#ouca" className="hover:text-sheik-cyan transition-colors">Spotify, YouTube & Sets</a></li>
               <li><a href="#redes" className="hover:text-sheik-cyan transition-colors">Redes Sociais ao Vivo</a></li>
               <li><a href="#numeros" className="hover:text-sheik-cyan transition-colors">Números & Alcance</a></li>
-              <li><a href="#presenca" className="hover:text-sheik-cyan transition-colors">Presença CR Sheik</a></li>
               <li><a href="#presskit" className="hover:text-sheik-cyan transition-colors">Press Kit (Drive)</a></li>
               <li><a href="#agenda" className="hover:text-sheik-cyan transition-colors">Agenda</a></li>
               <li><a href="#contrate" className="hover:text-sheik-cyan transition-colors">Contrate</a></li>

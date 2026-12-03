@@ -130,55 +130,6 @@ export const defaultSiteConfig: SiteConfig = {
       },
     ],
   },
-  presence: {
-    title: "Presença CR Sheik",
-    subtitle:
-      "Casas, eventos e cidades onde o show e a produção da Hype Entretenimento já marcaram presença.",
-    places: [
-      {
-        id: "nova-estrela",
-        name: "Nova Estrela",
-        city: "Cachoeiro de Itapemirim",
-        state: "ES",
-        highlight: "Submundo 028",
-      },
-      {
-        id: "chopp-drinks",
-        name: "Chopp Drinks",
-        city: "Cachoeiro de Itapemirim",
-        state: "ES",
-        highlight: "SulBMundo 028",
-      },
-      {
-        id: "iriri",
-        name: "Iriri",
-        city: "Anchieta",
-        state: "ES",
-        highlight: "Litoral Sul Capixaba",
-      },
-      {
-        id: "guarapari",
-        name: "Guarapari",
-        city: "Guarapari",
-        state: "ES",
-        highlight: "Temporada & Bailes de Verão",
-      },
-      {
-        id: "vitoria",
-        name: "Vitória",
-        city: "Vitória",
-        state: "ES",
-        highlight: "Cena Funk 027",
-      },
-      {
-        id: "vila-velha",
-        name: "Vila Velha",
-        city: "Vila Velha",
-        state: "ES",
-        highlight: "Eventos & Clubes",
-      },
-    ],
-  },
   presskit: {
     driveUrl:
       "https://drive.google.com/drive/folders/1ktLee6szeVgzFlTTNueiQ8X4DvMbt-3o",
