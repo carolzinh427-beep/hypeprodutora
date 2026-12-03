@@ -73,11 +73,11 @@ function AnimatedStatCard({
   }, [start, item.target, item.decimals, delayMs]);
 
   return (
-    <div className="relative p-7 sm:p-9 rounded-3xl bg-sheik-card border border-sheik-purple/45 hover:border-sheik-cyan hover:-translate-y-1 hover:shadow-glow transition-all duration-300 flex flex-col justify-between gap-4 overflow-hidden">
+    <div className="relative h-full p-7 sm:p-8 rounded-3xl bg-sheik-card border border-sheik-purple/45 hover:border-sheik-cyan hover:-translate-y-1 hover:shadow-glow transition-all duration-300 flex flex-col justify-between gap-4 overflow-hidden">
       <span className="absolute left-0 inset-y-5 w-1.5 rounded-r-full bg-sheik-cyan" />
       <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-sheik-purple/20 blur-3xl pointer-events-none" />
 
-      <div className="relative z-10 pl-2 text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight tabular-nums leading-none text-sheik-mint">
+      <div className="relative z-10 pl-2 text-4xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight tabular-nums leading-none text-sheik-mint">
         <span>{item.prefix}</span>
         <span>{displayValue}</span>
         <span className="text-sheik-cyan">{item.suffix}</span>
@@ -129,25 +129,22 @@ export default function StatsSection({ config }: StatsSectionProps) {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {config.stats.items.map((item, idx) => (
-            <Reveal key={item.id} delayMs={idx * 120} direction="scale">
+            <Reveal key={item.id} delayMs={idx * 100} direction="scale" className="h-full">
               <AnimatedStatCard
                 item={item}
                 start={hasEntered}
-                delayMs={idx * 140}
+                delayMs={idx * 120}
               />
             </Reveal>
           ))}
-        </div>
 
-        {/* Ouvintes mensais do Spotify (via API backend Apify com cache de 24h) */}
-        <Reveal delayMs={200}>
-          <SpotifyMonthlyListeners
-            artistId={config.media.spotifyArtistId}
-            spotifyUrl={config.media.spotifyArtistUrl}
-          />
-        </Reveal>
+          {/* Widget ao vivo de ouvintes mensais do Spotify (sem redirecionar) */}
+          <Reveal delayMs={300} direction="scale" className="h-full">
+            <SpotifyMonthlyListeners />
+          </Reveal>
+        </div>
       </div>
     </section>
   );

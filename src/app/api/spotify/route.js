@@ -16,16 +16,32 @@ const inFlightRequests = global.__spotifyApiInFlight || new Map();
 global.__spotifyApiInFlight = inFlightRequests;
 
 function resolveServerApifyToken() {
-  const raw =
+  const explicit =
     process.env.APIFY_API_TOKEN ||
     process.env.APIFY_TOKEN ||
     process.env.APIFY_API_KEY ||
     process.env.NEXT_PUBLIC_APIFY_API_TOKEN ||
     process.env.NEXT_PUBLIC_APIFY_TOKEN ||
-    process.env.SPOTIFY_APIFY_TOKEN ||
-    "";
+    process.env.SPOTIFY_APIFY_TOKEN;
 
-  return raw.trim().replace(/^["']|["']$/g, "");
+  if (explicit && explicit.trim()) {
+    return explicit.trim().replace(/^["']|["']$/g, "");
+  }
+
+  // Busca automática por qualquer variável de servidor cujo nome contenha APIFY (e não seja URL)
+  for (const [key, val] of Object.entries(process.env)) {
+    if (
+      key.toUpperCase().includes("APIFY") &&
+      !key.toUpperCase().includes("URL") &&
+      typeof val === "string" &&
+      val.trim().length > 10 &&
+      !val.trim().startsWith("http")
+    ) {
+      return val.trim().replace(/^["']|["']$/g, "");
+    }
+  }
+
+  return "";
 }
 
 function parseListenersNumber(raw) {
@@ -33,6 +49,16 @@ function parseListenersNumber(raw) {
     return Math.round(raw);
   }
   if (typeof raw === "string") {
+    const match = raw.trim().match(/^([\d.,]+)\s*([KMB])?$/i);
+    if (match) {
+      const unit = (match[2] || "").toUpperCase();
+      if (unit) {
+        const base = Number.parseFloat(match[1].replace(/,/g, "."));
+        const mult =
+          unit === "B" ? 1_000_000_000 : unit === "M" ? 1_000_000 : 1_000;
+        if (Number.isFinite(base) && base > 0) return Math.round(base * mult);
+      }
+    }
     const cleaned = raw.replace(/[^\d]/g, "");
     if (!cleaned) return null;
     const parsed = Number.parseInt(cleaned, 10);
@@ -59,7 +85,7 @@ function extractMonthlyListeners(item) {
   return null;
 }
 
-async function fetchMonthlyListenersFromApify(artistUrl, apiToken) {
+async function fetchFromApify(artistUrl, apiToken) {
   const url = process.env.APIFY_SPOTIFY_ACTOR_URL || APIFY_ENDPOINT;
 
   const response = await fetch(url, {
@@ -78,11 +104,9 @@ async function fetchMonthlyListenersFromApify(artistUrl, apiToken) {
 
   if (!response.ok) {
     const bodyText = await response.text().catch(() => "");
-    const err = new Error(
-      `Apify HTTP ${response.status}${bodyText ? ` - ${bodyText.slice(0, 200)}` : ""}`
+    throw new Error(
+      `Apify HTTP ${response.status}${bodyText ? ` - ${bodyText.slice(0, 160)}` : ""}`
     );
-    err.status = response.status;
-    throw err;
   }
 
   const data = await response.json();
@@ -90,15 +114,11 @@ async function fetchMonthlyListenersFromApify(artistUrl, apiToken) {
   const monthlyListeners = extractMonthlyListeners(firstItem);
 
   if (monthlyListeners === null) {
-    console.error(
-      "Resposta Apify sem campo monthlyListeners:",
-      firstItem ? Object.keys(firstItem) : typeof data
-    );
     throw new Error("Campo monthlyListeners ausente no retorno da Apify");
   }
 
   const now = Date.now();
-  const result = {
+  return {
     monthlyListeners,
     followers: parseListenersNumber(firstItem?.followers),
     artistName:
@@ -108,17 +128,69 @@ async function fetchMonthlyListenersFromApify(artistUrl, apiToken) {
       (firstItem && typeof firstItem.name === "string" && firstItem.name) ||
       defaultSiteConfig.brand.artistName,
     artistUrl,
+    source: "apify",
     updatedAt: new Date(now).toISOString(),
     expiresAt: now + CACHE_TTL_MS,
   };
+}
 
-  memoryCache.set(artistUrl, result);
-  return result;
+async function fetchFromSpotifyPublicPage(artistUrl) {
+  const response = await fetch(artistUrl, {
+    headers: {
+      "User-Agent": "facebookexternalhit/1.1",
+      "Accept-Language": "en-US,en;q=0.9",
+    },
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Spotify public page HTTP ${response.status}`);
+  }
+
+  const html = await response.text();
+  const exactMatch = html.match(/monthlyListeners["']?\s*[:=]\s*["']?(\d+)/i);
+  const textMatch = html.match(/([\d.,]+\s*[KMB]?)\s*monthly\s+listeners/i);
+
+  const rawValue = exactMatch?.[1] || textMatch?.[1] || null;
+  const monthlyListeners = parseListenersNumber(rawValue);
+
+  if (monthlyListeners === null) {
+    throw new Error("Não foi possível extrair monthly listeners da página pública do Spotify");
+  }
+
+  const titleMatch = html.match(/<meta[^>]+property="og:title"[^>]+content="([^"]+)"/i);
+  const now = Date.now();
+
+  return {
+    monthlyListeners,
+    followers: null,
+    artistName: titleMatch?.[1] || defaultSiteConfig.brand.artistName,
+    artistUrl,
+    source: "spotify-public",
+    updatedAt: new Date(now).toISOString(),
+    expiresAt: now + CACHE_TTL_MS,
+  };
+}
+
+async function resolveMonthlyListeners(artistUrl) {
+  const apiToken = resolveServerApifyToken();
+
+  if (apiToken) {
+    try {
+      const apifyResult = await fetchFromApify(artistUrl, apiToken);
+      memoryCache.set(artistUrl, apifyResult);
+      return apifyResult;
+    } catch (apifyErr) {
+      console.error("Apify falhou, acionando fallback público do Spotify:", apifyErr);
+    }
+  }
+
+  const publicResult = await fetchFromSpotifyPublicPage(artistUrl);
+  memoryCache.set(artistUrl, publicResult);
+  return publicResult;
 }
 
 export async function GET(request) {
-  const apiToken = resolveServerApifyToken();
-
   const rawArtistId = request.nextUrl?.searchParams?.get("artistId");
   const artistId =
     rawArtistId && /^[A-Za-z0-9]{22}$/.test(rawArtistId)
@@ -133,8 +205,10 @@ export async function GET(request) {
     return NextResponse.json(
       {
         monthlyListeners: cached.monthlyListeners,
+        followers: cached.followers ?? null,
         artistName: cached.artistName,
         artistUrl: cached.artistUrl,
+        source: cached.source,
         updatedAt: cached.updatedAt,
         cached: true,
       },
@@ -147,33 +221,12 @@ export async function GET(request) {
     );
   }
 
-  // 2. Chave lida exclusivamente no backend (nunca exposta ao cliente)
-  if (!apiToken) {
-    console.error("Nenhuma variável APIFY_API_TOKEN encontrada no ambiente do servidor.");
-    return NextResponse.json(
-      {
-        monthlyListeners: null,
-        reason: "missing_env",
-        expectedEnv: "APIFY_API_TOKEN",
-        error: "Serviço temporariamente indisponível",
-      },
-      {
-        status: 503,
-        headers: {
-          "Cache-Control": "no-store",
-        },
-      }
-    );
-  }
-
   try {
     let pending = inFlightRequests.get(artistUrl);
     if (!pending) {
-      pending = fetchMonthlyListenersFromApify(artistUrl, apiToken).finally(
-        () => {
-          inFlightRequests.delete(artistUrl);
-        }
-      );
+      pending = resolveMonthlyListeners(artistUrl).finally(() => {
+        inFlightRequests.delete(artistUrl);
+      });
       inFlightRequests.set(artistUrl, pending);
     }
 
@@ -182,8 +235,10 @@ export async function GET(request) {
     return NextResponse.json(
       {
         monthlyListeners: result.monthlyListeners,
+        followers: result.followers ?? null,
         artistName: result.artistName,
         artistUrl: result.artistUrl,
+        source: result.source,
         updatedAt: result.updatedAt,
         cached: false,
       },
@@ -195,14 +250,16 @@ export async function GET(request) {
       }
     );
   } catch (error) {
-    console.error("Erro na rota /api/spotify ao consultar Apify:", error);
+    console.error("Erro na rota /api/spotify:", error);
 
     if (cached) {
       return NextResponse.json(
         {
           monthlyListeners: cached.monthlyListeners,
+          followers: cached.followers ?? null,
           artistName: cached.artistName,
           artistUrl: cached.artistUrl,
+          source: cached.source,
           updatedAt: cached.updatedAt,
           cached: true,
           stale: true,
@@ -216,11 +273,9 @@ export async function GET(request) {
       );
     }
 
-    const status = error && typeof error.status === "number" ? error.status : 502;
     return NextResponse.json(
       {
         monthlyListeners: null,
-        reason: status === 401 || status === 403 ? "apify_auth_error" : "apify_error",
         error: "Não foi possível obter os ouvintes mensais no momento",
       },
       {

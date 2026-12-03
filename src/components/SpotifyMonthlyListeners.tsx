@@ -1,12 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SpotifyIcon } from "./SocialIcons";
-
-interface SpotifyMonthlyListenersProps {
-  artistId?: string;
-  spotifyUrl: string;
-}
 
 interface ListenersResponse {
   monthlyListeners: number | null;
@@ -17,12 +12,30 @@ interface ListenersResponse {
 
 const numberFormatter = new Intl.NumberFormat("pt-BR");
 
-export default function SpotifyMonthlyListeners({
-  spotifyUrl,
-}: SpotifyMonthlyListenersProps) {
+export default function SpotifyMonthlyListeners() {
+  const cardRef = useRef<HTMLDivElement>(null);
   const [listeners, setListeners] = useState<number | null>(null);
   const [animatedValue, setAnimatedValue] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(true);
+  const [inView, setInView] = useState<boolean>(false);
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -39,7 +52,7 @@ export default function SpotifyMonthlyListeners({
           setListeners(data.monthlyListeners);
         }
       } catch {
-        // Fallback silencioso para manter a experiência limpa ao visitante
+        // Silencioso caso haja falha de rede temporária
       } finally {
         if (active) setLoading(false);
       }
@@ -51,9 +64,9 @@ export default function SpotifyMonthlyListeners({
     };
   }, []);
 
-  // Contagem crescente suave quando o número oficial é recebido
+  // Contagem crescente suave quando o card entra na tela e o dado já chegou
   useEffect(() => {
-    if (listeners === null) return;
+    if (listeners === null || !inView) return;
 
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -65,7 +78,7 @@ export default function SpotifyMonthlyListeners({
     }
 
     let rafId = 0;
-    const duration = 1400;
+    const duration = 1500;
     const startTime = performance.now();
 
     const tick = (now: number) => {
@@ -81,56 +94,37 @@ export default function SpotifyMonthlyListeners({
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [listeners]);
+  }, [listeners, inView]);
 
   return (
-    <div className="relative p-6 sm:p-8 rounded-3xl bg-sheik-card border border-sheik-purple/50 hover:border-sheik-cyan hover:shadow-glow transition-all duration-300 overflow-hidden">
+    <div
+      ref={cardRef}
+      className="relative h-full p-7 sm:p-8 rounded-3xl bg-sheik-card border border-sheik-purple/45 hover:border-sheik-cyan hover:-translate-y-1 hover:shadow-glow transition-all duration-300 flex flex-col justify-between gap-4 overflow-hidden"
+    >
       <span className="absolute left-0 inset-y-5 w-1.5 rounded-r-full bg-sheik-mint" />
-      <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-sheik-cyan/10 blur-3xl pointer-events-none" />
+      <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-sheik-cyan/15 blur-3xl pointer-events-none" />
 
-      <div className="relative z-10 pl-2 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div className="flex items-center gap-4 min-w-0">
-          <span className="w-12 h-12 rounded-2xl bg-sheik-mint/15 border border-sheik-mint/35 text-sheik-mint flex items-center justify-center shrink-0">
-            <SpotifyIcon className="w-6 h-6" />
-          </span>
-
-          <div className="min-w-0">
-            {loading ? (
-              <div className="space-y-2.5" aria-busy="true" aria-live="polite">
-                <div className="h-9 sm:h-11 w-44 rounded-xl bg-sheik-purple/25 animate-pulse" />
-                <div className="h-4 w-56 rounded-lg bg-sheik-purple/15 animate-pulse" />
-              </div>
-            ) : listeners !== null ? (
-              <div>
-                <div className="text-4xl sm:text-5xl font-black tracking-tight tabular-nums text-sheik-mint leading-none">
-                  {numberFormatter.format(animatedValue)}
-                </div>
-                <p className="text-sm sm:text-base font-medium text-sheik-muted mt-1.5">
-                  ouvintes mensais no Spotify
-                </p>
-              </div>
-            ) : (
-              <div>
-                <div className="text-xl sm:text-2xl font-extrabold text-sheik-text leading-tight">
-                  Ouvintes Mensais no Spotify
-                </div>
-                <p className="text-xs sm:text-sm text-sheik-muted mt-1">
-                  Acompanhe os ouvintes mensais e lançamentos direto no perfil oficial.
-                </p>
-              </div>
-            )}
+      <div className="relative z-10 pl-2 flex items-center justify-between gap-3">
+        {loading ? (
+          <div className="h-12 sm:h-14 w-36 rounded-xl bg-sheik-purple/25 animate-pulse" aria-busy="true" />
+        ) : listeners !== null ? (
+          <div className="text-4xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight tabular-nums leading-none text-sheik-mint">
+            {numberFormatter.format(animatedValue)}
           </div>
-        </div>
+        ) : (
+          <div className="text-3xl sm:text-4xl font-black tracking-tight text-sheik-mint leading-none">
+            —
+          </div>
+        )}
 
-        <a
-          href={spotifyUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-sheik-gradient text-sheik-black text-xs font-extrabold uppercase tracking-widest hover:scale-[1.02] transition-all duration-300 shadow-glow shrink-0"
-        >
-          Ouvir no Spotify
-        </a>
+        <span className="w-10 h-10 rounded-xl bg-sheik-mint/15 border border-sheik-mint/35 text-sheik-mint flex items-center justify-center shrink-0">
+          <SpotifyIcon className="w-5 h-5" />
+        </span>
       </div>
+
+      <p className="relative z-10 pl-2 text-sm sm:text-base font-medium text-sheik-muted leading-snug">
+        ouvintes mensais no Spotify
+      </p>
     </div>
   );
 }
