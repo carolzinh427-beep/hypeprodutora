@@ -51,11 +51,10 @@ export default function ScrollVelocitySection({
       <div className="relative z-10 space-y-2 sm:space-y-3">
         <ScrollVelocity
           texts={[brandItemSolid, brandItemOutline]}
-          velocity={55}
+          velocity={60}
           velocityMapping={{ input: [0, 1000], output: [0, 0] }}
           skewWithVelocity={0}
           scaleWithVelocity={0}
-          draggable={false}
           fadeEdges
           outlineAlternate
           numCopies={6}
