@@ -78,17 +78,11 @@ export default function Header({ config }: HeaderProps) {
             >
               Press Kit
             </a>
-            <a
-              href="#contrate"
-              className="inline-flex items-center justify-center px-4 py-2 text-[11px] font-extrabold uppercase tracking-widest bg-sheik-gradient text-sheik-black transition-all duration-200 hover:scale-[1.03] rounded-full shadow-glow"
-            >
-              Contrate
-            </a>
 
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
-              className="lg:hidden px-3 py-2 text-[11px] font-bold uppercase tracking-widest border border-sheik-purple/50 text-sheik-text rounded-full hover:border-sheik-cyan hover:text-sheik-cyan transition-colors duration-200"
+              className="lg:hidden px-3.5 py-2 text-[11px] font-bold uppercase tracking-widest border border-sheik-purple/50 text-sheik-text rounded-full hover:border-sheik-cyan hover:text-sheik-cyan transition-colors duration-200"
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
             >

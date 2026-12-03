@@ -63,32 +63,32 @@ export default function Hero({ config }: HeroProps) {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Conteúdo principal sem tags */}
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6 pt-52 sm:pt-64 lg:pt-0">
+          {/* Conteúdo principal centralizado com DJ CR SHEIK */}
+          <div className="lg:col-span-7 flex flex-col items-center text-center space-y-4 sm:space-y-5 pt-56 sm:pt-64 lg:pt-0">
             <HeroTitle3D text={hero.headline} />
 
-            <p className="animate-fade-up-delay-1 text-sm sm:text-base lg:text-lg text-sheik-text/90 max-w-xl leading-relaxed font-medium drop-shadow-[0_2px_12px_rgba(8,11,20,0.9)]">
+            <p className="animate-fade-up-delay-1 text-sm sm:text-base lg:text-lg text-sheik-text/90 max-w-lg mx-auto leading-relaxed font-medium drop-shadow-[0_2px_12px_rgba(8,11,20,0.9)]">
               {hero.subheadline}
             </p>
 
-            {/* CTAs Principais */}
-            <div className="animate-fade-up-delay-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            {/* Botões compactos centralizados */}
+            <div className="animate-fade-up-delay-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
               <a
                 href="#contrate"
-                className="inline-flex items-center justify-center px-7 py-4 text-xs sm:text-sm font-extrabold uppercase tracking-widest bg-sheik-gradient text-sheik-black hover:scale-[1.02] transition-all duration-300 rounded-full shadow-glow text-center"
+                className="inline-flex items-center justify-center px-5 py-2.5 sm:px-6 sm:py-3 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest bg-sheik-gradient text-sheik-black hover:scale-[1.03] transition-all duration-300 rounded-full shadow-glow"
               >
                 {hero.primaryCtaLabel}
               </a>
               <a
                 href="#ouca"
-                className="inline-flex items-center justify-center px-7 py-4 text-xs sm:text-sm font-bold uppercase tracking-widest bg-sheik-black/65 backdrop-blur-md border border-sheik-purple/55 text-sheik-text hover:border-sheik-cyan hover:text-sheik-cyan transition-all duration-300 rounded-full text-center"
+                className="inline-flex items-center justify-center px-5 py-2.5 sm:px-6 sm:py-3 text-[11px] sm:text-xs font-bold uppercase tracking-widest bg-sheik-black/65 backdrop-blur-md border border-sheik-purple/55 text-sheik-text hover:border-sheik-cyan hover:text-sheik-cyan transition-all duration-300 rounded-full"
               >
                 {hero.secondaryCtaLabel}
               </a>
             </div>
 
-            {/* Atalhos Rápidos das Redes */}
-            <div className="animate-fade-up-delay-3 pt-2 flex items-center gap-2.5 flex-wrap">
+            {/* Ícones das redes sociais centralizados */}
+            <div className="animate-fade-up-delay-3 pt-1 flex items-center justify-center gap-2.5 flex-wrap">
               {quickSocials.map(({ name, href, Icon }) => (
                 <a
                   key={name}
@@ -97,9 +97,9 @@ export default function Hero({ config }: HeroProps) {
                   rel="noopener noreferrer"
                   aria-label={name}
                   title={name}
-                  className="w-11 h-11 rounded-full bg-sheik-black/65 backdrop-blur-md border border-sheik-purple/45 flex items-center justify-center text-sheik-text hover:bg-sheik-cyan hover:text-sheik-black hover:border-sheik-cyan hover:-translate-y-0.5 transition-all duration-200"
+                  className="w-10 h-10 rounded-full bg-sheik-black/65 backdrop-blur-md border border-sheik-purple/45 flex items-center justify-center text-sheik-text hover:bg-sheik-cyan hover:text-sheik-black hover:border-sheik-cyan hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-4 h-4" />
                 </a>
               ))}
             </div>
