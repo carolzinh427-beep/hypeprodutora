@@ -12,20 +12,17 @@ interface ListenersResponse {
   monthlyListeners: number | null;
   artistName?: string;
   updatedAt?: string;
-  configured?: boolean;
   error?: string;
 }
 
 const numberFormatter = new Intl.NumberFormat("pt-BR");
 
 export default function SpotifyMonthlyListeners({
-  artistId,
   spotifyUrl,
 }: SpotifyMonthlyListenersProps) {
   const [listeners, setListeners] = useState<number | null>(null);
   const [animatedValue, setAnimatedValue] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(true);
-  const [unavailable, setUnavailable] = useState<boolean>(false);
 
   useEffect(() => {
     let active = true;
@@ -33,20 +30,16 @@ export default function SpotifyMonthlyListeners({
     async function loadListeners() {
       try {
         setLoading(true);
-        setUnavailable(false);
-        const query = artistId ? `?artistId=${encodeURIComponent(artistId)}` : "";
-        const res = await fetch(`/api/spotify-listeners${query}`);
+        const res = await fetch("/api/spotify");
         const data: ListenersResponse = await res.json();
 
         if (!active) return;
 
         if (res.ok && typeof data.monthlyListeners === "number") {
           setListeners(data.monthlyListeners);
-        } else {
-          setUnavailable(true);
         }
       } catch {
-        if (active) setUnavailable(true);
+        // Fallback silencioso para manter a experiência limpa ao visitante
       } finally {
         if (active) setLoading(false);
       }
@@ -56,9 +49,9 @@ export default function SpotifyMonthlyListeners({
     return () => {
       active = false;
     };
-  }, [artistId]);
+  }, []);
 
-  // Efeito de contagem crescente quando o número real é carregado
+  // Contagem crescente suave quando o número oficial é recebido
   useEffect(() => {
     if (listeners === null) return;
 
@@ -119,12 +112,10 @@ export default function SpotifyMonthlyListeners({
             ) : (
               <div>
                 <div className="text-xl sm:text-2xl font-extrabold text-sheik-text leading-tight">
-                  Ouvintes Mensais no Spotify
+                  Perfil Oficial no Spotify
                 </div>
                 <p className="text-xs sm:text-sm text-sheik-muted mt-1">
-                  {unavailable
-                    ? "Configure APIFY_API_TOKEN na Vercel para exibir a contagem automática diária."
-                    : "Acompanhe os lançamentos oficiais direto no Spotify."}
+                  Acompanhe os lançamentos e ouvintes mensais direto no Spotify.
                 </p>
               </div>
             )}
