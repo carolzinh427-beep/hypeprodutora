@@ -13,6 +13,7 @@ const navItems = [
   { href: "#ouca", label: "Ouça" },
   { href: "#redes", label: "Redes ao Vivo" },
   { href: "#numeros", label: "Números" },
+  { href: "#presenca", label: "Presença" },
   { href: "#presskit", label: "Press Kit" },
   { href: "#agenda", label: "Agenda" },
 ];

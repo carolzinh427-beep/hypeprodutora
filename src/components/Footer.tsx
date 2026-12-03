@@ -5,7 +5,6 @@ import {
   SoundCloudIcon,
   SpotifyIcon,
   TikTokIcon,
-  WhatsAppIcon,
   YouTubeIcon,
 } from "./SocialIcons";
 
@@ -28,7 +27,7 @@ export default function Footer({ config }: FooterProps) {
     <footer className="bg-sheik-surface border-t border-sheik-purple/30 pt-14 pb-28 md:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-sheik-purple/25">
-          <div className="md:col-span-5 space-y-4">
+          <div className="md:col-span-7 space-y-4">
             <BrandLogo brand={config.brand} size="lg" />
             <p className="text-sm text-sheik-muted max-w-sm leading-relaxed">
               {config.brand.tagline} • {config.brand.origin}
@@ -49,47 +48,20 @@ export default function Footer({ config }: FooterProps) {
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
+          <div className="md:col-span-5 space-y-3">
             <span className="text-xs font-mono uppercase tracking-widest text-sheik-cyan font-bold block">
               Navegação
             </span>
-            <ul className="space-y-2 text-sm text-sheik-muted">
-              <li><a href="#sobre" className="hover:text-sheik-cyan transition-colors">Sobre o Artista</a></li>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-sheik-muted">
+              <li><a href="#sobre" className="hover:text-sheik-cyan transition-colors">Sobre o Show</a></li>
               <li><a href="#ouca" className="hover:text-sheik-cyan transition-colors">Spotify, YouTube & Sets</a></li>
               <li><a href="#redes" className="hover:text-sheik-cyan transition-colors">Redes Sociais ao Vivo</a></li>
               <li><a href="#numeros" className="hover:text-sheik-cyan transition-colors">Números & Alcance</a></li>
+              <li><a href="#presenca" className="hover:text-sheik-cyan transition-colors">Presença CR Sheik</a></li>
               <li><a href="#presskit" className="hover:text-sheik-cyan transition-colors">Press Kit (Drive)</a></li>
-              <li><a href="#contrate" className="hover:text-sheik-cyan transition-colors">Contrate / Booking</a></li>
+              <li><a href="#agenda" className="hover:text-sheik-cyan transition-colors">Agenda</a></li>
+              <li><a href="#contrate" className="hover:text-sheik-cyan transition-colors">Contrate</a></li>
             </ul>
-          </div>
-
-          <div className="md:col-span-4 space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-sheik-cyan font-bold block">
-              Booking & Shows
-            </span>
-            <div className="space-y-2.5">
-              {config.booking.contacts.map((contact) => (
-                <a
-                  key={contact.id}
-                  href={`${contact.whatsappUrl}?text=${encodeURIComponent(contact.defaultMessage)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-xl bg-sheik-card border border-sheik-purple/40 hover:border-sheik-cyan hover:-translate-y-0.5 transition-all duration-200"
-                >
-                  <div>
-                    <span className="text-sm font-bold text-sheik-text block">
-                      {contact.name}
-                    </span>
-                    <span className="text-xs font-mono text-sheik-muted">
-                      {contact.phoneDisplay}
-                    </span>
-                  </div>
-                  <span className="w-9 h-9 rounded-full bg-sheik-mint/15 text-sheik-mint flex items-center justify-center">
-                    <WhatsAppIcon className="w-4 h-4" />
-                  </span>
-                </a>
-              ))}
-            </div>
           </div>
         </div>
 

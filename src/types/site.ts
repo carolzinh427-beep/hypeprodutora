@@ -32,6 +32,14 @@ export interface StatItem {
   label: string;
 }
 
+export interface PresencePlace {
+  id: string;
+  name: string;
+  city: string;
+  state: string;
+  highlight: string;
+}
+
 export interface ShowDate {
   id: string;
   date: string;
@@ -106,6 +114,11 @@ export interface SiteConfig {
     title: string;
     subtitle: string;
     items: StatItem[];
+  };
+  presence: {
+    title: string;
+    subtitle: string;
+    places: PresencePlace[];
   };
   presskit: {
     driveUrl: string;
