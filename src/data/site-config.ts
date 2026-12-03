@@ -22,7 +22,7 @@ export const defaultSiteConfig: SiteConfig = {
     eyebrow: "Hype Entretenimento",
     headline: "DJ CR SHEIK",
     subheadline:
-      "Produções autorais, sets marcantes e shows sob gestão e produção oficial da Hype Entretenimento.",
+      "Produções autorais, remixes e sets exclusivos de acordo com o seu evento.",
     primaryCtaLabel: "Contratar Show",
     secondaryCtaLabel: "Ouvir Agora",
   },
@@ -30,7 +30,7 @@ export const defaultSiteConfig: SiteConfig = {
     imageUrl: "/images/crsheik/stage-mic.jpg",
     imageAlt: "Apresentação ao vivo no palco sob produção da Hype Entretenimento",
     title: "O melhor do ES",
-    lead: "Natural do Espírito Santo, DJ CR Sheik já carrega um histórico amplo de eventos e shows pelo Brasil, com playlists e composições autorais. Perfeito para elevar a vibe do seu evento.",
+    lead: "Com o foco de deixar a sua noite ainda mais única e especial, entregamos um show pensado em manter a festa com a energia máxima do começo ao fim, trazendo remixes, produções autorais e sets exclusivos de acordo com o público.",
     paragraphs: [],
     highlights: [
       { label: "Produtora", value: "Hype Entretenimento" },
