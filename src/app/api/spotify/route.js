@@ -15,19 +15,6 @@ global.__spotifyApiCache = memoryCache;
 const inFlightRequests = global.__spotifyApiInFlight || new Map();
 global.__spotifyApiInFlight = inFlightRequests;
 
-function resolveServerApifyToken() {
-  const raw =
-    process.env.APIFY_API_TOKEN ||
-    process.env.APIFY_TOKEN ||
-    process.env.APIFY_API_KEY ||
-    process.env.NEXT_PUBLIC_APIFY_API_TOKEN ||
-    process.env.NEXT_PUBLIC_APIFY_TOKEN ||
-    process.env.SPOTIFY_APIFY_TOKEN ||
-    "";
-
-  return raw.trim().replace(/^["']|["']$/g, "");
-}
-
 function parseListenersNumber(raw) {
   if (typeof raw === "number" && Number.isFinite(raw) && raw > 0) {
     return Math.round(raw);
@@ -78,11 +65,9 @@ async function fetchMonthlyListenersFromApify(artistUrl, apiToken) {
 
   if (!response.ok) {
     const bodyText = await response.text().catch(() => "");
-    const err = new Error(
+    throw new Error(
       `Apify HTTP ${response.status}${bodyText ? ` - ${bodyText.slice(0, 200)}` : ""}`
     );
-    err.status = response.status;
-    throw err;
   }
 
   const data = await response.json();
@@ -113,7 +98,7 @@ async function fetchMonthlyListenersFromApify(artistUrl, apiToken) {
 }
 
 export async function GET(request) {
-  const apiToken = resolveServerApifyToken();
+  const apiToken = process.env.APIFY_API_TOKEN;
 
   const rawArtistId = request.nextUrl?.searchParams?.get("artistId");
   const artistId =
@@ -145,12 +130,10 @@ export async function GET(request) {
 
   // 2. Chave lida exclusivamente no backend (nunca exposta ao cliente)
   if (!apiToken) {
-    console.error("Nenhuma variável APIFY_API_TOKEN encontrada no ambiente do servidor.");
+    console.error("APIFY_API_TOKEN ausente nas variáveis de ambiente do servidor.");
     return NextResponse.json(
       {
         monthlyListeners: null,
-        reason: "missing_env",
-        expectedEnv: "APIFY_API_TOKEN",
         error: "Serviço temporariamente indisponível",
       },
       {
@@ -212,11 +195,9 @@ export async function GET(request) {
       );
     }
 
-    const status = error && typeof error.status === "number" ? error.status : 502;
     return NextResponse.json(
       {
         monthlyListeners: null,
-        reason: status === 401 || status === 403 ? "apify_auth_error" : "apify_error",
         error: "Não foi possível obter os ouvintes mensais no momento",
       },
       {

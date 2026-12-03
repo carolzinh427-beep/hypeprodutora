@@ -91,8 +91,8 @@ export default function Hero({ config }: HeroProps) {
                   cursorRadius={300}
                   duration={900}
                   ease="ease-out"
-                  fontSize="clamp(2.9rem, 11.5vw, 6.2rem)"
-                  fontWeight={900}
+                  fontSize="clamp(2.05rem, 8.4vw, 4.6rem)"
+                  fontWeight={400}
                   color="#F4F7FF"
                   className="font-display uppercase echo-text--metallic"
                 />

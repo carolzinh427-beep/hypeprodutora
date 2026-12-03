@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Saira_Condensed } from "next/font/google";
+import { Graduate } from "next/font/google";
 import "./globals.css";
 import { defaultSiteConfig } from "@/data/site-config";
 import Header from "@/components/Header";
@@ -21,10 +21,10 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
-const sairaCondensed = Saira_Condensed({
+const graduate = Graduate({
   subsets: ["latin"],
-  weight: ["800", "900"],
-  variable: "--font-saira-condensed",
+  weight: "400",
+  variable: "--font-graduate",
   display: "swap",
 });
 
@@ -65,7 +65,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${sairaCondensed.variable} antialiased bg-sheik-black text-sheik-text min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} ${graduate.variable} antialiased bg-sheik-black text-sheik-text min-h-screen flex flex-col`}
       >
         <KeffiyehPreloader />
         <FloatingKeffiyeh />

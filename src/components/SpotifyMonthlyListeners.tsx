@@ -112,10 +112,10 @@ export default function SpotifyMonthlyListeners({
             ) : (
               <div>
                 <div className="text-xl sm:text-2xl font-extrabold text-sheik-text leading-tight">
-                  Ouvintes Mensais no Spotify
+                  Perfil Oficial no Spotify
                 </div>
                 <p className="text-xs sm:text-sm text-sheik-muted mt-1">
-                  Acompanhe os ouvintes mensais e lançamentos direto no perfil oficial.
+                  Acompanhe os lançamentos e ouvintes mensais direto no Spotify.
                 </p>
               </div>
             )}
