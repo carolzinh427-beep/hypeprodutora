@@ -73,7 +73,7 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
               Redes Sociais ao Vivo
             </h2>
             <p className="text-sm text-sheik-muted max-w-md">
-              Acompanhe os bastidores, shows e lançamentos da Hype Entretenimento direto pelo Instagram e TikTok oficiais.
+              Acompanhe nossos bastidores, shows e lançamentos direto nos nossos perfis do TikTok e Instagram.
             </p>
           </div>
         </Reveal>
