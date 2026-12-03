@@ -38,7 +38,21 @@ export const metadata: Metadata = {
     siteName: defaultSiteConfig.brand.producerName,
     locale: "pt_BR",
     type: "website",
-    images: [defaultSiteConfig.hero.imageUrl],
+    images: [
+      {
+        url: "/images/og-hype.jpg",
+        width: 1200,
+        height: 630,
+        alt: defaultSiteConfig.brand.producerName,
+        type: "image/jpeg",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${defaultSiteConfig.brand.producerName} | ${defaultSiteConfig.brand.artistName}`,
+    description: defaultSiteConfig.hero.subheadline,
+    images: ["/images/og-hype.jpg"],
   },
 };
 
