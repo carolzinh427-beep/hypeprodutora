@@ -2,7 +2,6 @@ import Image from "next/image";
 import { SiteConfig } from "@/types/site";
 import { DriveIcon, WhatsAppIcon } from "../SocialIcons";
 import Reveal from "../Reveal";
-import ScrollFloat from "../ScrollFloat";
 
 interface BioSectionProps {
   config: SiteConfig;
@@ -36,27 +35,7 @@ export default function BioSection({ config }: BioSectionProps) {
 
           {/* Texto Biográfico */}
           <Reveal direction="right" delayMs={100} className="lg:col-span-7 space-y-6">
-            <ScrollFloat
-              effect="float"
-              splitBy="chars"
-              direction="up"
-              order="start"
-              fromColor="#38E8C6"
-              animationDuration={1}
-              ease="back.inOut(2)"
-              scrollStart="center bottom+=50%"
-              scrollEnd="bottom bottom-=35%"
-              stagger={0.03}
-              distance={120}
-              stretch={2.2}
-              smoothing={0}
-              containerClassName="!my-0 text-left"
-              textClassName="!text-3xl sm:!text-4xl lg:!text-5xl !leading-[1.08] !text-left font-black uppercase tracking-tight text-sheik-text"
-            >
-              {bio.title}
-            </ScrollFloat>
-
-            <p className="text-base sm:text-lg text-sheik-text/95 font-medium leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-xl text-sheik-text/95 font-medium leading-relaxed">
               {bio.lead}
             </p>
 
