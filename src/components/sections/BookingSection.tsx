@@ -50,9 +50,6 @@ export default function BookingSection({ config }: BookingSectionProps) {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-sheik-accent block">
-            Shows • Festivais • Publicidade
-          </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-text">
             {booking.title}
           </h2>
@@ -64,10 +61,6 @@ export default function BookingSection({ config }: BookingSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Contatos Diretos WhatsApp: Bruno Mineiro & Hugo Santos */}
           <div className="lg:col-span-6 space-y-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-sheik-subtle block">
-              Atendimento Direto via WhatsApp
-            </span>
-
             {booking.contacts.map((contact) => {
               const directUrl = `${contact.whatsappUrl}?text=${encodeURIComponent(
                 contact.defaultMessage
@@ -79,13 +72,13 @@ export default function BookingSection({ config }: BookingSectionProps) {
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <span className="text-[11px] font-mono uppercase tracking-widest text-sheik-accent font-bold block">
-                        {contact.role}
-                      </span>
-                      <h3 className="text-xl sm:text-2xl font-black uppercase text-sheik-text mt-1">
+                      <h3 className="text-xl sm:text-2xl font-black uppercase text-sheik-text">
                         {contact.name}
                       </h3>
-                      <p className="text-sm font-mono text-sheik-muted mt-1">
+                      <p className="text-xs text-sheik-muted mt-0.5">
+                        {contact.role}
+                      </p>
+                      <p className="text-sm font-mono text-sheik-text/90 mt-1.5">
                         {contact.phoneDisplay}
                       </p>
                     </div>
@@ -111,10 +104,7 @@ export default function BookingSection({ config }: BookingSectionProps) {
           {/* Formulário Rápido que Envia Proposta Estruturada Direto no WhatsApp */}
           <div className="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-sheik-card border border-sheik-border space-y-5">
             <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-sheik-accent font-bold block">
-                Solicitação Rápida de Orçamento
-              </span>
-              <h3 className="text-xl font-extrabold uppercase text-sheik-text mt-1">
+              <h3 className="text-xl font-extrabold uppercase text-sheik-text">
                 Enviar Dados do Evento
               </h3>
               <p className="text-xs text-sheik-muted mt-1">

@@ -26,23 +26,25 @@ export default function Hero({ config }: HeroProps) {
   return (
     <section
       id="inicio"
-      className="relative min-h-[100svh] w-full flex items-end lg:items-center overflow-hidden bg-sheik-black pt-20 pb-10 lg:py-24"
+      className="relative min-h-[100svh] w-full flex items-end lg:items-center overflow-hidden bg-sheik-black pt-24 pb-12 lg:py-24"
     >
-      {/* MOBILE: Foto vertical full-bleed de altíssimo impacto */}
+      {/* MOBILE: Foto oficial 100% como fundo do Hero, nítida e sem escurecimento excessivo */}
       <div className="absolute inset-0 lg:hidden">
         <Image
           src={hero.imageUrl}
           alt={hero.imageAlt}
           fill
           priority
+          quality={90}
           sizes="100vw"
-          className="object-cover object-[50%_18%]"
+          className="object-cover object-[50%_15%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-sheik-black via-sheik-black/65 to-sheik-black/25" />
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-sheik-black/80 to-transparent" />
+        {/* Gradiente suave apenas no topo (menu) e na base (legibilidade do texto) */}
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-sheik-black/70 via-sheik-black/25 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-sheik-black via-sheik-black/75 to-transparent" />
       </div>
 
-      {/* DESKTOP: Backdrop atmosférico + iluminação de palco */}
+      {/* DESKTOP: Backdrop atmosférico + retrato em destaque */}
       <div className="hidden lg:block absolute inset-0">
         <Image
           src={hero.imageUrl}
@@ -55,43 +57,24 @@ export default function Hero({ config }: HeroProps) {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-sheik-black via-sheik-black/90 to-sheik-black/55" />
         <div className="absolute inset-0 bg-gradient-to-t from-sheik-black via-transparent to-sheik-black/60" />
-        {/* Glows sutis nas cores das luzes da foto */}
         <div className="absolute -top-24 right-1/4 w-[460px] h-[460px] rounded-full bg-sheik-cyan/15 blur-[130px] pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-[420px] h-[420px] rounded-full bg-sheik-accent/15 blur-[130px] pointer-events-none" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Coluna de Conteúdo */}
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6 pt-52 sm:pt-64 lg:pt-0">
-            <div className="animate-fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15">
-              <span className="w-2 h-2 rounded-full bg-sheik-accent animate-pulse" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-sheik-text">
-                {hero.eyebrow}
-              </span>
-            </div>
-
-            <h1 className="animate-fade-up-delay-1 text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black uppercase tracking-tight leading-[0.95] text-sheik-text">
+          {/* Coluna de Conteúdo (sem tags ou selos acima do título) */}
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 pt-56 sm:pt-72 lg:pt-0">
+            <h1 className="animate-fade-up text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black uppercase tracking-tight leading-[0.95] text-sheik-text drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
               {hero.headline}
             </h1>
 
-            <p className="animate-fade-up-delay-2 text-sm sm:text-base lg:text-lg text-sheik-text/85 max-w-xl leading-relaxed font-medium">
+            <p className="animate-fade-up-delay-1 text-sm sm:text-base lg:text-lg text-sheik-text/90 max-w-xl leading-relaxed font-medium drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
               {hero.subheadline}
             </p>
 
-            {/* Gêneros / Assinatura */}
-            <div className="animate-fade-up-delay-2 flex flex-wrap items-center gap-2 pt-1">
-              <span className="text-xs font-mono uppercase tracking-wider text-sheik-cyan font-semibold">
-                {brand.origin}
-              </span>
-              <span className="text-sheik-subtle">•</span>
-              <span className="text-xs font-mono text-sheik-muted">
-                {brand.handle}
-              </span>
-            </div>
-
-            {/* CTAs Principais (Thumb-friendly no mobile) */}
-            <div className="animate-fade-up-delay-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            {/* CTAs Principais */}
+            <div className="animate-fade-up-delay-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <a
                 href="#contrate"
                 className="inline-flex items-center justify-center px-7 py-4 text-xs sm:text-sm font-extrabold uppercase tracking-widest bg-sheik-accent text-sheik-black hover:bg-sheik-accentHover transition-all rounded-full shadow-glow text-center"
@@ -100,14 +83,14 @@ export default function Hero({ config }: HeroProps) {
               </a>
               <a
                 href="#ouca"
-                className="inline-flex items-center justify-center px-7 py-4 text-xs sm:text-sm font-bold uppercase tracking-widest bg-white/10 backdrop-blur-md border border-white/20 text-sheik-text hover:bg-white/20 transition-all rounded-full text-center"
+                className="inline-flex items-center justify-center px-7 py-4 text-xs sm:text-sm font-bold uppercase tracking-widest bg-sheik-black/55 backdrop-blur-md border border-white/25 text-sheik-text hover:bg-white/20 transition-all rounded-full text-center"
               >
                 {hero.secondaryCtaLabel}
               </a>
             </div>
 
             {/* Atalhos Rápidos das Redes */}
-            <div className="animate-fade-up-delay-3 pt-3 flex items-center gap-2.5 flex-wrap">
+            <div className="animate-fade-up-delay-3 pt-2 flex items-center gap-2.5 flex-wrap">
               {quickSocials.map(({ name, href, Icon }) => (
                 <a
                   key={name}
@@ -116,7 +99,7 @@ export default function Hero({ config }: HeroProps) {
                   rel="noopener noreferrer"
                   aria-label={name}
                   title={name}
-                  className="w-11 h-11 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-sheik-text hover:bg-sheik-accent hover:text-sheik-black hover:border-sheik-accent transition-all"
+                  className="w-11 h-11 rounded-full bg-sheik-black/55 backdrop-blur-md border border-white/20 flex items-center justify-center text-sheik-text hover:bg-sheik-accent hover:text-sheik-black hover:border-sheik-accent transition-all"
                 >
                   <Icon className="w-5 h-5" />
                 </a>
@@ -124,7 +107,7 @@ export default function Hero({ config }: HeroProps) {
             </div>
           </div>
 
-          {/* Coluna Desktop: Retrato Principal em Moldura Cinematográfica */}
+          {/* Coluna Desktop: Retrato Principal em Moldura Limpa */}
           <div className="hidden lg:flex lg:col-span-5 justify-end">
             <div className="relative w-full max-w-[430px] aspect-[9/14] rounded-3xl overflow-hidden border border-white/15 shadow-2xl shadow-black/80 bg-sheik-card group">
               <Image
@@ -135,19 +118,14 @@ export default function Hero({ config }: HeroProps) {
                 sizes="(min-width: 1024px) 430px, 100vw"
                 className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-sheik-black/85 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-sheik-black/65 via-transparent to-transparent" />
               <div className="absolute bottom-5 inset-x-5 flex items-center justify-between gap-3">
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-sheik-accent block font-bold">
-                    On Stage • Ao Vivo
-                  </span>
-                  <span className="text-sm font-bold text-sheik-text">
-                    {brand.artistName}
-                  </span>
-                </div>
+                <span className="text-sm font-bold text-sheik-text">
+                  {brand.artistName}
+                </span>
                 <a
                   href="#redes"
-                  className="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-bold uppercase tracking-wider text-sheik-text hover:bg-sheik-accent hover:text-sheik-black transition-colors"
+                  className="text-xs font-semibold text-sheik-text/85 hover:text-sheik-accent transition-colors"
                 >
                   {brand.handle}
                 </a>

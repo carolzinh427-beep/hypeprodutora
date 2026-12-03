@@ -60,25 +60,18 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
       id="redes"
       className="py-16 sm:py-24 bg-sheik-black border-t border-sheik-border relative overflow-hidden"
     >
-      {/* Scripts oficiais carregados de forma otimizada sem bloquear o mobile */}
       <Script src="https://elfsightcdn.com/platform.js" strategy="lazyOnload" />
       <Script src="https://www.tiktok.com/embed.js" strategy="lazyOnload" />
 
-      {/* Glows sutis de ambiente */}
       <div className="absolute top-1/4 -left-24 w-80 h-80 rounded-full bg-[#DD2A7B]/10 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-24 w-80 h-80 rounded-full bg-sheik-cyan/10 blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Cabeçalho */}
+        {/* Cabeçalho limpo sem tag acima */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-          <div>
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sheik-accent block">
-              Contas Oficiais em Tempo Real
-            </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-text">
-              Redes Sociais ao Vivo
-            </h2>
-          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-text">
+            Redes Sociais ao Vivo
+          </h2>
           <p className="text-sm text-sheik-muted max-w-md">
             Acompanhe o feed oficial do Instagram e a conta ao vivo no TikTok diretamente aqui, com atualizações automáticas.
           </p>
@@ -92,17 +85,11 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
                 <InstagramIcon className="w-4 h-4" />
               </span>
               <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm sm:text-base font-bold text-sheik-text truncate">
-                    @{socials.instagramHandle}
-                  </span>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono font-bold uppercase text-emerald-400 shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Ao Vivo
-                  </span>
-                </div>
+                <span className="text-sm sm:text-base font-bold text-sheik-text block truncate">
+                  @{socials.instagramHandle}
+                </span>
                 <span className="text-xs text-sheik-subtle block">
-                  Instagram Oficial • Feed em tempo real
+                  Instagram Oficial
                 </span>
               </div>
             </div>
@@ -147,17 +134,11 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
                 <TikTokIcon className="w-4 h-4" />
               </span>
               <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm sm:text-base font-bold text-sheik-text truncate">
-                    @{socials.tiktokHandle}
-                  </span>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono font-bold uppercase text-emerald-400 shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Ao Vivo
-                  </span>
-                </div>
+                <span className="text-sm sm:text-base font-bold text-sheik-text block truncate">
+                  @{socials.tiktokHandle}
+                </span>
                 <span className="text-xs text-sheik-subtle block">
-                  TikTok Oficial • Perfil conectado
+                  TikTok Oficial
                 </span>
               </div>
             </div>

@@ -15,14 +15,9 @@ export default function AgendaSection({ config }: AgendaSectionProps) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sheik-accent block">
-              Tour & Próximas Datas
-            </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-text">
-              Agenda de Shows
-            </h2>
-          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-text">
+            Agenda de Shows
+          </h2>
           <a
             href="#contrate"
             className="text-xs font-bold uppercase tracking-widest text-sheik-accent hover:underline"
@@ -66,10 +61,6 @@ export default function AgendaSection({ config }: AgendaSectionProps) {
           </div>
         ) : (
           <div className="p-8 sm:p-10 rounded-3xl bg-sheik-card border border-sheik-border text-center max-w-3xl mx-auto space-y-4">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono font-bold uppercase tracking-widest text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Agenda Aberta
-            </span>
             <h3 className="text-xl sm:text-2xl font-extrabold uppercase text-sheik-text">
               {agenda.emptyTitle}
             </h3>

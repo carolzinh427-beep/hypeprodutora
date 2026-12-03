@@ -30,14 +30,9 @@ export default function MusicSection({ config }: MusicSectionProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Cabeçalho da Seção */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-          <div>
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sheik-accent block">
-              Ouça Agora • Ao Vivo
-            </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-text">
-              Música, Sets & Vídeos
-            </h2>
-          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-text">
+            Música, Sets & Vídeos
+          </h2>
           <p className="text-sm text-sheik-muted max-w-md">
             Dê o play direto nos players oficiais do Spotify, Playlist do DJ Sheik, SoundCloud e YouTube sem sair da página.
           </p>

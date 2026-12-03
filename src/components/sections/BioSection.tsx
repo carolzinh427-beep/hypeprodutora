@@ -13,11 +13,11 @@ export default function BioSection({ config }: BioSectionProps) {
   return (
     <section
       id="sobre"
-      className="py-16 sm:py-24 bg-sheik-black relative overflow-hidden"
+      className="py-16 sm:py-24 bg-sheik-black relative overflow-hidden border-t border-sheik-border"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Foto Editorial de Palco (stage-mic.jpg) */}
+          {/* Foto Editorial de Palco limpa */}
           <div className="lg:col-span-5">
             <div className="relative aspect-[3/4] w-full max-w-md mx-auto lg:max-w-none rounded-3xl overflow-hidden border border-sheik-border bg-sheik-card shadow-2xl">
               <Image
@@ -27,28 +27,14 @@ export default function BioSection({ config }: BioSectionProps) {
                 sizes="(max-width: 1024px) 92vw, 42vw"
                 className="object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-sheik-black/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 inset-x-4 p-4 rounded-2xl bg-sheik-black/75 backdrop-blur-md border border-white/10">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-sheik-cyan block">
-                  {config.brand.origin}
-                </span>
-                <span className="text-sm font-bold text-sheik-text mt-0.5 block">
-                  {config.brand.artistName} • {config.brand.handle}
-                </span>
-              </div>
             </div>
           </div>
 
-          {/* Texto Biográfico + Destaques */}
+          {/* Texto Biográfico */}
           <div className="lg:col-span-7 space-y-6">
-            <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-sheik-accent block">
-                Sobre o artista
-              </span>
-              <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-text leading-[1.05]">
-                {bio.title}
-              </h2>
-            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-text leading-[1.05]">
+              {bio.title}
+            </h2>
 
             <p className="text-base sm:text-lg text-sheik-text/95 font-medium leading-relaxed">
               {bio.lead}
@@ -62,23 +48,6 @@ export default function BioSection({ config }: BioSectionProps) {
                 >
                   {p}
                 </p>
-              ))}
-            </div>
-
-            {/* Grade de Destaques Técnicos (Sem números inventados) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              {bio.highlights.map((item) => (
-                <div
-                  key={item.label}
-                  className="p-3.5 rounded-2xl bg-sheik-card border border-sheik-border"
-                >
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-sheik-subtle block">
-                    {item.label}
-                  </span>
-                  <span className="text-xs sm:text-sm font-bold text-sheik-text mt-1 block">
-                    {item.value}
-                  </span>
-                </div>
               ))}
             </div>
 

@@ -17,16 +17,10 @@ export default function PressKitSection({ config }: PressKitSectionProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-gradient-to-br from-sheik-card via-sheik-surface to-sheik-card border border-sheik-border overflow-hidden shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-            {/* Conteúdo Press Kit */}
             <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-6">
-              <div>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sheik-accent/15 border border-sheik-accent/35 text-[11px] font-mono font-bold uppercase tracking-widest text-sheik-accent">
-                  Para Contratantes & Imprensa
-                </span>
-                <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-text">
-                  {presskit.title}
-                </h2>
-              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-text">
+                {presskit.title}
+              </h2>
 
               <p className="text-sm sm:text-base text-sheik-muted leading-relaxed">
                 {presskit.description}
@@ -63,7 +57,6 @@ export default function PressKitSection({ config }: PressKitSectionProps) {
               </div>
             </div>
 
-            {/* Imagem Editorial do Press Kit (studio-portrait.jpg + editorial-green.jpg) */}
             <div className="lg:col-span-5 p-6 sm:p-10 lg:p-8 flex items-center justify-center">
               <div className="grid grid-cols-2 gap-3 w-full max-w-md">
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/15 bg-sheik-black shadow-xl">

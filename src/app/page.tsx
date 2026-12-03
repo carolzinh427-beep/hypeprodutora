@@ -1,6 +1,5 @@
 import { defaultSiteConfig } from "@/data/site-config";
 import Hero from "@/components/Hero";
-import MarqueeBar from "@/components/MarqueeBar";
 import BioSection from "@/components/sections/BioSection";
 import MusicSection from "@/components/sections/MusicSection";
 import LiveSocialsSection from "@/components/sections/LiveSocialsSection";
@@ -15,7 +14,6 @@ export default function HomePage() {
   return (
     <main className="min-h-screen">
       <Hero config={config} />
-      <MarqueeBar config={config} />
       <BioSection config={config} />
       <MusicSection config={config} />
       <LiveSocialsSection config={config} />
