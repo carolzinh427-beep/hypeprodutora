@@ -1,0 +1,55 @@
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import "./globals.css";
+import { defaultSiteConfig } from "@/data/site-config";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import MobileActionBar from "@/components/MobileActionBar";
+
+const geistSans = localFont({
+  src: "./fonts/GeistVF.woff",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+});
+
+const geistMono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+});
+
+export const metadata: Metadata = {
+  title: `${defaultSiteConfig.brand.artistName} | ${defaultSiteConfig.brand.tagline}`,
+  description: defaultSiteConfig.hero.subheadline,
+  openGraph: {
+    title: `${defaultSiteConfig.brand.artistName} | ${defaultSiteConfig.brand.tagline}`,
+    description: defaultSiteConfig.hero.subheadline,
+    images: [defaultSiteConfig.hero.imageUrl],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#06070A",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="pt-BR">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-sheik-black text-sheik-text min-h-screen flex flex-col`}
+      >
+        <Header config={defaultSiteConfig} />
+        <div className="flex-1">{children}</div>
+        <Footer config={defaultSiteConfig} />
+        <MobileActionBar config={defaultSiteConfig} />
+      </body>
+    </html>
+  );
+}
