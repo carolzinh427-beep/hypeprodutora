@@ -4,7 +4,7 @@ interface HeroTitle3DProps {
 
 /**
  * Tipografia 3D metálica colegial octogonal (Graduate) e arqueada para o Hero,
- * com o Keffiyeh coroando a letra "S" de SHEIK nas cores oficiais do site.
+ * estilizada exclusivamente nas cores oficiais do site.
  */
 export default function HeroTitle3D({ text }: HeroTitle3DProps) {
   const displayText = text.toUpperCase();
@@ -37,7 +37,7 @@ export default function HeroTitle3D({ text }: HeroTitle3DProps) {
     >
       <span className="sr-only">{displayText}</span>
       <svg
-        viewBox="0 0 920 275"
+        viewBox="0 0 920 210"
         className="w-full h-auto overflow-visible drop-shadow-[0_14px_28px_rgba(8,11,20,0.9)]"
         role="img"
         aria-hidden="true"
@@ -45,7 +45,7 @@ export default function HeroTitle3D({ text }: HeroTitle3DProps) {
         <defs>
           <path
             id="sheik-hero-arch"
-            d="M 28 222 Q 460 148 892 222"
+            d="M 28 164 Q 460 92 892 164"
             fill="none"
           />
 
@@ -99,19 +99,6 @@ export default function HeroTitle3D({ text }: HeroTitle3DProps) {
             </feMerge>
           </filter>
         </defs>
-
-        {/* Keffiyeh coroando a letra "S" de SHEIK */}
-        <g transform="translate(495, 22) rotate(4)">
-          <image
-            href="/images/keffiyeh.png"
-            x="0"
-            y="0"
-            width="102"
-            height="94"
-            preserveAspectRatio="xMidYMid meet"
-            opacity="0.96"
-          />
-        </g>
 
         {/* Halo luminoso suave atrás da extrusão */}
         <g transform="translate(0, 14)" opacity="0.45" filter="url(#sheik-3d-glow)">
