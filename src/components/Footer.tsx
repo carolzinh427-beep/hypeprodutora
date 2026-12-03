@@ -24,7 +24,7 @@ export default function Footer({ config }: FooterProps) {
   ];
 
   return (
-    <footer className="bg-sheik-surface border-t border-sheik-purple/30 pt-14 pb-28 md:pb-12">
+    <footer className="bg-sheik-surface pt-14 pb-28 md:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-sheik-purple/25">
           <div className="md:col-span-7 space-y-4">

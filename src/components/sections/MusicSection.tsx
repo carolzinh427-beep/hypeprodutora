@@ -29,7 +29,7 @@ export default function MusicSection({ config }: MusicSectionProps) {
   return (
     <section
       id="ouca"
-      className="py-16 sm:py-24 bg-sheik-surface border-t border-sheik-purple/25 relative overflow-hidden"
+      className="py-16 sm:py-24 bg-sheik-surface relative overflow-hidden"
     >
       <div className="absolute top-0 right-0 w-[420px] h-[420px] sheik-orbit-rings opacity-60 pointer-events-none" />
 

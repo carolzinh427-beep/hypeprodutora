@@ -13,7 +13,7 @@ export default function PressKitSection({ config }: PressKitSectionProps) {
   return (
     <section
       id="presskit"
-      className="py-16 sm:py-24 bg-sheik-black border-t border-sheik-purple/25 relative overflow-hidden"
+      className="py-16 sm:py-24 bg-sheik-black relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal direction="scale">

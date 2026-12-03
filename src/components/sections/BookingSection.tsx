@@ -45,7 +45,7 @@ export default function BookingSection({ config }: BookingSectionProps) {
   return (
     <section
       id="contrate"
-      className="py-16 sm:py-24 bg-sheik-black border-t border-sheik-purple/25 relative overflow-hidden"
+      className="py-16 sm:py-24 bg-sheik-black relative overflow-hidden"
     >
       <div className="animate-glow-breathe absolute -bottom-24 left-1/2 -translate-x-1/2 w-[540px] h-[280px] rounded-full bg-sheik-purple/20 blur-[140px] pointer-events-none" />
 

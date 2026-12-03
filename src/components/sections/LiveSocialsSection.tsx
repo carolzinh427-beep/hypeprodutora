@@ -55,7 +55,7 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
   return (
     <section
       id="redes"
-      className="py-16 sm:py-24 bg-sheik-black border-t border-sheik-purple/25 relative overflow-hidden"
+      className="py-16 sm:py-24 bg-sheik-black relative overflow-hidden"
     >
       <Script src="https://www.tiktok.com/embed.js" strategy="lazyOnload" />
 

@@ -115,7 +115,7 @@ export default function StatsSection({ config }: StatsSectionProps) {
     <section
       ref={sectionRef}
       id="numeros"
-      className="py-16 sm:py-24 bg-sheik-surface border-t border-sheik-purple/25 relative overflow-hidden"
+      className="py-16 sm:py-24 bg-sheik-surface relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         <Reveal>
