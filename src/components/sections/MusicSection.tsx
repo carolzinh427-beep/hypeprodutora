@@ -43,9 +43,13 @@ export default function MusicSection({ config }: MusicSectionProps) {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-gradient">
               Música, Sets & Vídeos
             </h2>
-            <p className="text-sm text-sheik-muted max-w-md">
-              Dê o play nos lançamentos oficiais no Spotify, na Playlist Oficial, nos vídeos do YouTube e nos Sets do SoundCloud sem sair do site.
-            </p>
+            <div className="text-sm text-sheik-muted max-w-md space-y-1 leading-relaxed">
+              <p>
+                Dê o play e venha acompanhar os lançamentos no Spotify e salvar a playlist oficial.
+              </p>
+              <p>Vídeos e LiveSets de Show no YouTube.</p>
+              <p>Remixes e Sets no SoundCloud sem sair do site.</p>
+            </div>
           </div>
         </Reveal>
 
