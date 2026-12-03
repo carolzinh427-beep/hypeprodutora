@@ -23,7 +23,7 @@ export const defaultSiteConfig: SiteConfig = {
     eyebrow: "Hype Entretenimento",
     headline: "DJ CR SHEIK",
     subheadline:
-      "Produções autorais, remixes e sets exclusivos de acordo com o seu evento.",
+      "Produções autorais, remixes e sets exclusivos de acordo com o seu evento.\n6 anos de carreira e + de 300 eventos realizados.",
     primaryCtaLabel: "Contratar Show",
     secondaryCtaLabel: "Ouvir Agora",
   },
@@ -107,6 +107,14 @@ export const defaultSiteConfig: SiteConfig = {
     subtitle:
       "Resultados orgânicos da gestão artística e produções da Hype Entretenimento nas plataformas de streaming e redes sociais.",
     items: [
+      {
+        id: "eventos",
+        prefix: "+ de ",
+        target: 300,
+        suffix: "",
+        decimals: 0,
+        label: "eventos realizados em 6 anos de carreira",
+      },
       {
         id: "seguidores",
         prefix: "+ de ",

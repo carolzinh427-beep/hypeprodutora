@@ -67,7 +67,7 @@ export default function Hero({ config }: HeroProps) {
           <div className="lg:col-span-7 flex flex-col items-center text-center space-y-4 sm:space-y-5 pt-56 sm:pt-64 lg:pt-0">
             <HeroTitle3D text={hero.headline} />
 
-            <p className="animate-fade-up-delay-1 text-sm sm:text-base lg:text-lg text-sheik-text/90 max-w-lg mx-auto leading-relaxed font-medium drop-shadow-[0_2px_12px_rgba(8,11,20,0.9)]">
+            <p className="animate-fade-up-delay-1 whitespace-pre-line text-sm sm:text-base lg:text-lg text-sheik-text/90 max-w-lg mx-auto leading-relaxed font-medium drop-shadow-[0_2px_12px_rgba(8,11,20,0.9)]">
               {hero.subheadline}
             </p>
 
