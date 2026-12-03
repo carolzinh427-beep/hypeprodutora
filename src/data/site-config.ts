@@ -101,6 +101,37 @@ export const defaultSiteConfig: SiteConfig = {
       "https://open.spotify.com/artist/2Qi7Th9sy3Js0cY3lVbM2V?si=WhShSRY9QJGjaWW31O_OrQ&utm_source=copy-link",
     soundcloudUrl: "https://on.soundcloud.com/UZyUfwplzqaSieSo5U",
   },
+  stats: {
+    title: "Números que falam pela pista",
+    subtitle:
+      "Alcance orgânico e presença digital que conectam DJ CR Sheik a milhares de fãs nas plataformas e redes sociais.",
+    items: [
+      {
+        id: "seguidores",
+        prefix: "+ de ",
+        target: 10,
+        suffix: "K",
+        decimals: 0,
+        label: "de seguidores nas redes sociais",
+      },
+      {
+        id: "streams",
+        prefix: "+ ",
+        target: 15,
+        suffix: "M",
+        decimals: 0,
+        label: "de Streams nas plataformas digitais",
+      },
+      {
+        id: "impressoes",
+        prefix: "+",
+        target: 1,
+        suffix: "M",
+        decimals: 0,
+        label: "de impressões nas redes sociais",
+      },
+    ],
+  },
   presskit: {
     driveUrl:
       "https://drive.google.com/drive/folders/1ktLee6szeVgzFlTTNueiQ8X4DvMbt-3o",
@@ -116,14 +147,6 @@ export const defaultSiteConfig: SiteConfig = {
     ],
   },
   gallery: [
-    {
-      id: "foto-hero",
-      src: "/images/crsheik/hero-decks.jpg",
-      alt: "DJ CR Sheik nas pick-ups ao vivo com público no palco",
-      caption: "Ao vivo nas pick-ups",
-      category: "palco",
-      featured: true,
-    },
     {
       id: "foto-palco-mic",
       src: "/images/crsheik/stage-mic.jpg",
@@ -148,6 +171,8 @@ export const defaultSiteConfig: SiteConfig = {
   ],
   agenda: {
     enabled: true,
+    imageUrl: "/images/crsheik/editorial-green.jpg",
+    imageAlt: "Foto editorial oficial de DJ CR Sheik",
     emptyTitle: "Agenda aberta para novas datas",
     emptyDescription:
       "As próximas datas confirmadas serão publicadas diretamente pelo painel administrativo. Para verificar disponibilidade de agenda para seu evento ou casa de shows, fale direto com a equipe comercial.",

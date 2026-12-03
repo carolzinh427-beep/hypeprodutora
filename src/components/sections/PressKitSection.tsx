@@ -57,26 +57,16 @@ export default function PressKitSection({ config }: PressKitSectionProps) {
               </div>
             </div>
 
+            {/* Foto oficial de estúdio exclusiva desta seção (studio-portrait.jpg) */}
             <div className="lg:col-span-5 p-6 sm:p-10 lg:p-8 flex items-center justify-center">
-              <div className="grid grid-cols-2 gap-3 w-full max-w-md">
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/15 bg-sheik-black shadow-xl">
-                  <Image
-                    src="/images/crsheik/studio-portrait.jpg"
-                    alt="Retrato oficial de estúdio DJ CR Sheik para Press Kit"
-                    fill
-                    sizes="(max-width: 1024px) 44vw, 220px"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/15 bg-sheik-black shadow-xl translate-y-4">
-                  <Image
-                    src="/images/crsheik/editorial-green.jpg"
-                    alt="Foto editorial oficial DJ CR Sheik para divulgação"
-                    fill
-                    sizes="(max-width: 1024px) 44vw, 220px"
-                    className="object-cover object-top"
-                  />
-                </div>
+              <div className="relative w-full max-w-sm aspect-[3/4] rounded-2xl overflow-hidden border border-white/15 bg-sheik-black shadow-2xl">
+                <Image
+                  src={presskit.coverImageUrl}
+                  alt="Retrato oficial de estúdio DJ CR Sheik para Press Kit"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 384px"
+                  className="object-cover object-top"
+                />
               </div>
             </div>
           </div>

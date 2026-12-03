@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import BioSection from "@/components/sections/BioSection";
 import MusicSection from "@/components/sections/MusicSection";
 import LiveSocialsSection from "@/components/sections/LiveSocialsSection";
-import GallerySection from "@/components/sections/GallerySection";
+import StatsSection from "@/components/sections/StatsSection";
 import PressKitSection from "@/components/sections/PressKitSection";
 import AgendaSection from "@/components/sections/AgendaSection";
 import BookingSection from "@/components/sections/BookingSection";
@@ -17,7 +17,7 @@ export default function HomePage() {
       <BioSection config={config} />
       <MusicSection config={config} />
       <LiveSocialsSection config={config} />
-      <GallerySection config={config} />
+      <StatsSection config={config} />
       <PressKitSection config={config} />
       <AgendaSection config={config} />
       <BookingSection config={config} />

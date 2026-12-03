@@ -23,6 +23,15 @@ export interface YoutubeTrack {
   subtitle: string;
 }
 
+export interface StatItem {
+  id: string;
+  prefix: string;
+  target: number;
+  suffix: string;
+  decimals?: number;
+  label: string;
+}
+
 export interface ShowDate {
   id: string;
   date: string;
@@ -92,6 +101,11 @@ export interface SiteConfig {
     spotifyUrl: string;
     soundcloudUrl: string;
   };
+  stats: {
+    title: string;
+    subtitle: string;
+    items: StatItem[];
+  };
   presskit: {
     driveUrl: string;
     title: string;
@@ -102,6 +116,8 @@ export interface SiteConfig {
   gallery: GalleryPhoto[];
   agenda: {
     enabled: boolean;
+    imageUrl: string;
+    imageAlt: string;
     emptyTitle: string;
     emptyDescription: string;
     shows: ShowDate[];
