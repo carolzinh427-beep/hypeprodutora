@@ -34,13 +34,13 @@ export default function AgendaSection({ config }: AgendaSectionProps) {
           <Reveal direction="right" delayMs={100} className="lg:col-span-7 order-1 lg:order-2 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-gradient">
-                Agenda Hype
+                Agenda {config.brand.artistName}
               </h2>
               <a
                 href="#contrate"
                 className="text-xs font-bold uppercase tracking-widest text-sheik-cyan hover:text-sheik-mint transition-colors"
               >
-                Booking Hype Entretenimento →
+                Booking →
               </a>
             </div>
 

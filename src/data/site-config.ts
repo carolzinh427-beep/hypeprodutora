@@ -193,9 +193,9 @@ export const defaultSiteConfig: SiteConfig = {
     enabled: true,
     imageUrl: "/images/crsheik/editorial-green.jpg",
     imageAlt: "Foto editorial oficial Hype Entretenimento",
-    emptyTitle: "Datas abertas pela Hype Entretenimento",
+    emptyTitle: "Datas abertas",
     emptyDescription:
-      "Consulte a disponibilidade de agenda para sua cidade, casa de shows ou festival diretamente com a equipe comercial da Hype Entretenimento.",
+      "Consulte a disponibilidade de agenda para sua cidade, casa de shows ou festival diretamente com a equipe comercial.",
     shows: [],
   },
   booking: {
