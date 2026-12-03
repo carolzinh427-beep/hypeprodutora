@@ -30,7 +30,6 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "monospace"],
-        display: ["var(--font-graduate)", "Impact", "sans-serif"],
       },
       boxShadow: {
         glow: "0 0 36px -8px rgba(56, 232, 198, 0.35)",

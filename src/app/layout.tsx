@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Graduate } from "next/font/google";
 import "./globals.css";
 import { defaultSiteConfig } from "@/data/site-config";
 import Header from "@/components/Header";
@@ -19,13 +18,6 @@ const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
   weight: "100 900",
-});
-
-const graduate = Graduate({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-graduate",
-  display: "swap",
 });
 
 const SITE_URL =
@@ -74,7 +66,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${graduate.variable} antialiased bg-sheik-black text-sheik-text min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-sheik-black text-sheik-text min-h-screen flex flex-col`}
       >
         <MobileVideoPreloader />
         <FloatingKeffiyeh />
