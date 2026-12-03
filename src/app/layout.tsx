@@ -6,6 +6,7 @@ import { defaultSiteConfig } from "@/data/site-config";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileActionBar from "@/components/MobileActionBar";
+import KeffiyehPreloader from "@/components/KeffiyehPreloader";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -53,6 +54,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${sairaCondensed.variable} antialiased bg-sheik-black text-sheik-text min-h-screen flex flex-col`}
       >
+        <KeffiyehPreloader />
         <Header config={defaultSiteConfig} />
         <div className="flex-1">{children}</div>
         <Footer config={defaultSiteConfig} />
