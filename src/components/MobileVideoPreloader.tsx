@@ -2,11 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const STALL_SAFETY_MS = 10000;
-const VIDEO_FADE_OUT_MS = 500;
-const SITE_FADE_IN_MS = 700;
+const PRELOADER_VIDEO_SRC = "/videos/preloader-v2.mp4";
+const STALL_SAFETY_MS = 9000;
+const VIDEO_FADE_OUT_MS = 550;
+const SITE_FADE_IN_MS = 650;
 
 type Phase = "playing" | "video-fade-out" | "site-fade-in" | "done";
+
+const INSTANT_PLAY_SCRIPT = `(function(){try{if(window.innerWidth>=768)return;var m=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(m)return;var v=document.getElementById('hype-preloader-video');if(!v)return;v.defaultMuted=true;v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}})();`;
 
 export default function MobileVideoPreloader() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -97,10 +100,11 @@ export default function MobileVideoPreloader() {
           : "opacity-100 pointer-events-auto"
       }`}
     >
-      {/* Vídeo toca 100% até o final (onEnded) e só então faz fade out suave */}
+      {/* Vídeo inicia de imediato no parse do HTML (faststart + script inline) e faz fade out ao terminar */}
       <video
+        id="hype-preloader-video"
         ref={videoRef}
-        src="/videos/mobile-preloader.mp4"
+        src={PRELOADER_VIDEO_SRC}
         autoPlay
         muted
         playsInline
@@ -114,6 +118,7 @@ export default function MobileVideoPreloader() {
           isVideoFading ? "opacity-0" : "opacity-100"
         }`}
       />
+      <script dangerouslySetInnerHTML={{ __html: INSTANT_PLAY_SCRIPT }} />
 
       {/* Botão discreto para pular em 1 toque */}
       {phase === "playing" && (

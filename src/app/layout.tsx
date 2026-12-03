@@ -73,7 +73,7 @@ export default function RootLayout({
       <head>
         <link
           rel="preload"
-          href="/videos/mobile-preloader.mp4"
+          href="/videos/preloader-v2.mp4"
           as="video"
           type="video/mp4"
           media="(max-width: 767px)"
