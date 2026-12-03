@@ -27,12 +27,24 @@ const sairaCondensed = Saira_Condensed({
   display: "swap",
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://hypeprodutora.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
   title: `${defaultSiteConfig.brand.producerName} | ${defaultSiteConfig.brand.artistName}`,
   description: defaultSiteConfig.hero.subheadline,
   openGraph: {
     title: `${defaultSiteConfig.brand.producerName} | ${defaultSiteConfig.brand.artistName}`,
     description: defaultSiteConfig.hero.subheadline,
+    url: SITE_URL,
+    siteName: defaultSiteConfig.brand.producerName,
+    locale: "pt_BR",
+    type: "website",
     images: [defaultSiteConfig.hero.imageUrl],
   },
 };
