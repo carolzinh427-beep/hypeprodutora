@@ -12,9 +12,11 @@ interface MusicSectionProps {
 export default function MusicSection({ config }: MusicSectionProps) {
   const { media } = config;
   const [spotifyTab, setSpotifyTab] = useState<"artist" | "playlist">("artist");
+  const [mediaTab, setMediaTab] = useState<"youtube" | "sets">("youtube");
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
 
-  const activeVideo = media.youtubeVideos[activeVideoIndex] || media.youtubeVideos[0];
+  const activeVideo =
+    media.youtubeVideos[activeVideoIndex] || media.youtubeVideos[0];
 
   const spotifyArtistEmbed = media.spotifyArtistEmbedUrl;
   const spotifyPlaylistEmbed = media.spotifyPlaylistEmbedUrl;
@@ -34,11 +36,11 @@ export default function MusicSection({ config }: MusicSectionProps) {
             Música, Sets & Vídeos
           </h2>
           <p className="text-sm text-sheik-muted max-w-md">
-            Dê o play direto nos players oficiais do Spotify, Playlist do DJ CR Sheik, SoundCloud e YouTube sem sair da página.
+            Dê o play direto nos players oficiais do Spotify, Playlist do DJ CR Sheik, YouTube e Sets no SoundCloud sem sair da página.
           </p>
         </div>
 
-        {/* BLOCO 1: SPOTIFY (Perfil do Artista + Playlist do DJ Sheik) */}
+        {/* BLOCO 1: SPOTIFY (Perfil do Artista + Playlist do DJ CR Sheik) */}
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -117,7 +119,7 @@ export default function MusicSection({ config }: MusicSectionProps) {
               />
             </div>
 
-            {/* Player Playlist do DJ Sheik */}
+            {/* Player Playlist do DJ CR Sheik */}
             <div
               className={`rounded-2xl bg-sheik-card border border-sheik-border p-4 sm:p-5 flex flex-col gap-3 ${
                 spotifyTab === "playlist" ? "block" : "hidden lg:flex"
@@ -153,136 +155,160 @@ export default function MusicSection({ config }: MusicSectionProps) {
           </div>
         </div>
 
-        {/* BLOCO 2: YOUTUBE (@djcrsheik) */}
+        {/* BLOCO 2 UNIFICADO: YOUTUBE (@djcrsheik) + SETS (SOUNDCLOUD) */}
         <div className="rounded-3xl bg-sheik-card border border-sheik-border p-4 sm:p-6 lg:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-full bg-[#FF0000]/15 text-[#FF3B30] flex items-center justify-center">
-                <YouTubeIcon className="w-5 h-5" />
-              </span>
+              {mediaTab === "youtube" ? (
+                <span className="w-10 h-10 rounded-full bg-[#FF0000]/15 text-[#FF3B30] flex items-center justify-center shrink-0">
+                  <YouTubeIcon className="w-5 h-5" />
+                </span>
+              ) : (
+                <span className="w-10 h-10 rounded-full bg-sheik-accent/15 text-sheik-accent flex items-center justify-center shrink-0">
+                  <SoundCloudIcon className="w-5 h-5" />
+                </span>
+              )}
               <div>
                 <h3 className="text-base sm:text-xl font-extrabold uppercase tracking-tight text-sheik-text">
-                  YouTube Oficial ({media.youtubeHandle})
+                  {mediaTab === "youtube"
+                    ? `YouTube Oficial (${media.youtubeHandle})`
+                    : "Sets • SoundCloud Oficial"}
                 </h3>
                 <p className="text-xs text-sheik-muted">
-                  Lançamentos e faixas direto do canal oficial
+                  {mediaTab === "youtube"
+                    ? "Lançamentos e faixas direto do canal oficial"
+                    : "Sets, megas e produções exclusivas de DJ CR Sheik"}
                 </p>
               </div>
             </div>
-            <a
-              href={media.youtubeChannelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-[#FF0000]/15 border border-[#FF0000]/30 text-[#FF5E57] text-xs font-bold uppercase tracking-wider hover:bg-[#FF0000] hover:text-white transition-colors self-start sm:self-auto"
-            >
-              Inscrever-se no Canal
-            </a>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Player Principal */}
-            {activeVideo && (
-              <div className="lg:col-span-7 space-y-3">
-                <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-sheik-black border border-sheik-border">
-                  <iframe
-                    key={activeVideo.id}
-                    src={`https://www.youtube.com/embed/${activeVideo.id}?rel=0`}
-                    title={activeVideo.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full border-0"
-                  />
-                </div>
-                <div className="px-1">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-sheik-accent">
-                    Reproduzindo agora
-                  </span>
-                  <h4 className="text-base sm:text-lg font-bold text-sheik-text mt-0.5">
-                    {activeVideo.title}
-                  </h4>
-                </div>
-              </div>
+            {mediaTab === "youtube" ? (
+              <a
+                href={media.youtubeChannelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-[#FF0000]/15 border border-[#FF0000]/30 text-[#FF5E57] text-xs font-bold uppercase tracking-wider hover:bg-[#FF0000] hover:text-white transition-colors self-start sm:self-auto"
+              >
+                Inscrever-se no Canal
+              </a>
+            ) : (
+              <a
+                href={media.soundcloudUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-sheik-accent/15 border border-sheik-accent/40 text-sheik-accent text-xs font-bold uppercase tracking-wider hover:bg-sheik-accent hover:text-sheik-black transition-colors self-start sm:self-auto"
+              >
+                Abrir no SoundCloud
+              </a>
             )}
-
-            {/* Lista de Faixas / Vídeos */}
-            <div className="lg:col-span-5 space-y-2 max-h-[380px] overflow-y-auto pr-1">
-              {media.youtubeVideos.map((video, index) => {
-                const isActive = index === activeVideoIndex;
-                return (
-                  <button
-                    key={video.id}
-                    type="button"
-                    onClick={() => setActiveVideoIndex(index)}
-                    className={`w-full flex items-center gap-3 p-2.5 rounded-xl border text-left transition-all ${
-                      isActive
-                        ? "bg-sheik-accent/15 border-sheik-accent"
-                        : "bg-sheik-black/60 border-sheik-border hover:border-white/25"
-                    }`}
-                  >
-                    <div className="relative w-20 sm:w-24 aspect-video rounded-lg overflow-hidden shrink-0 bg-sheik-surface">
-                      <Image
-                        src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
-                        alt={video.title}
-                        fill
-                        sizes="96px"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs sm:text-sm font-bold text-sheik-text line-clamp-2 leading-snug">
-                        {video.title}
-                      </p>
-                      <span className="text-[11px] font-mono text-sheik-subtle block mt-1">
-                        {isActive ? "No player" : "Clique para tocar"}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
           </div>
-        </div>
 
-        {/* BLOCO 3: SOUNDCLOUD AO VIVO */}
-        <div className="rounded-3xl bg-sheik-card border border-sheik-border p-4 sm:p-6 lg:p-8 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-full bg-sheik-accent/15 text-sheik-accent flex items-center justify-center">
-                <SoundCloudIcon className="w-5 h-5" />
-              </span>
-              <div>
-                <h3 className="text-base sm:text-xl font-extrabold uppercase tracking-tight text-sheik-text">
-                  SoundCloud Oficial
-                </h3>
-                <p className="text-xs text-sheik-muted">
-                  Sets, megas e produções exclusivas de DJ CR Sheik
-                </p>
+          {/* Seletor unificado: YouTube | Sets (SoundCloud) */}
+          <div className="grid grid-cols-2 gap-2 sm:max-w-md">
+            <button
+              type="button"
+              onClick={() => setMediaTab("youtube")}
+              className={`inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors ${
+                mediaTab === "youtube"
+                  ? "bg-[#FF0000] text-white"
+                  : "bg-sheik-black/70 border border-sheik-border text-sheik-muted hover:text-sheik-text"
+              }`}
+            >
+              <YouTubeIcon className="w-4 h-4 shrink-0" />
+              <span>YouTube</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMediaTab("sets")}
+              className={`inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors ${
+                mediaTab === "sets"
+                  ? "bg-sheik-accent text-sheik-black"
+                  : "bg-sheik-black/70 border border-sheik-border text-sheik-muted hover:text-sheik-text"
+              }`}
+            >
+              <SoundCloudIcon className="w-4 h-4 shrink-0" />
+              <span>Sets</span>
+            </button>
+          </div>
+
+          {/* Conteúdo: YouTube */}
+          {mediaTab === "youtube" && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {activeVideo && (
+                <div className="lg:col-span-7 space-y-3">
+                  <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-sheik-black border border-sheik-border">
+                    <iframe
+                      key={activeVideo.id}
+                      src={`https://www.youtube.com/embed/${activeVideo.id}?rel=0`}
+                      title={activeVideo.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full border-0"
+                    />
+                  </div>
+                  <div className="px-1">
+                    <h4 className="text-base sm:text-lg font-bold text-sheik-text">
+                      {activeVideo.title}
+                    </h4>
+                  </div>
+                </div>
+              )}
+
+              <div className="lg:col-span-5 space-y-2 max-h-[380px] overflow-y-auto pr-1">
+                {media.youtubeVideos.map((video, index) => {
+                  const isActive = index === activeVideoIndex;
+                  return (
+                    <button
+                      key={video.id}
+                      type="button"
+                      onClick={() => setActiveVideoIndex(index)}
+                      className={`w-full flex items-center gap-3 p-2.5 rounded-xl border text-left transition-all ${
+                        isActive
+                          ? "bg-sheik-accent/15 border-sheik-accent"
+                          : "bg-sheik-black/60 border-sheik-border hover:border-white/25"
+                      }`}
+                    >
+                      <div className="relative w-20 sm:w-24 aspect-video rounded-lg overflow-hidden shrink-0 bg-sheik-surface">
+                        <Image
+                          src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                          alt={video.title}
+                          fill
+                          sizes="96px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs sm:text-sm font-bold text-sheik-text line-clamp-2 leading-snug">
+                          {video.title}
+                        </p>
+                        <span className="text-[11px] font-mono text-sheik-subtle block mt-1">
+                          {isActive ? "No player" : "Clique para tocar"}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
-            <a
-              href={media.soundcloudUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-sheik-accent/15 border border-sheik-accent/40 text-sheik-accent text-xs font-bold uppercase tracking-wider hover:bg-sheik-accent hover:text-sheik-black transition-colors self-start sm:self-auto"
-            >
-              Abrir no SoundCloud
-            </a>
-          </div>
+          )}
 
-          <div className="rounded-2xl overflow-hidden border border-sheik-border bg-sheik-black">
-            <iframe
-              title="SoundCloud DJ CR SHEIK"
-              width="100%"
-              height="360"
-              scrolling="no"
-              frameBorder="no"
-              allow="autoplay"
-              loading="lazy"
-              src={soundcloudEmbed}
-              className="w-full"
-            />
-          </div>
+          {/* Conteúdo: Sets (SoundCloud Oficial) */}
+          {mediaTab === "sets" && (
+            <div className="rounded-2xl overflow-hidden border border-sheik-border bg-sheik-black">
+              <iframe
+                title="Sets SoundCloud DJ CR SHEIK"
+                width="100%"
+                height="420"
+                scrolling="no"
+                frameBorder="no"
+                allow="autoplay"
+                loading="lazy"
+                src={soundcloudEmbed}
+                className="w-full"
+              />
+            </div>
+          )}
         </div>
       </div>
     </section>
