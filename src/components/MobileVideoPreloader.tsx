@@ -2,14 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const MAX_FALLBACK_MS = 7500;
+const SAFETY_TIMEOUT_MS = 15000;
 const FADE_DURATION_MS = 400;
 
 export default function MobileVideoPreloader() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [mounted, setMounted] = useState(true);
   const [fading, setFading] = useState(false);
-  const [playing, setPlaying] = useState(false);
   const dismissedRef = useRef(false);
 
   const dismiss = useCallback(() => {
@@ -22,28 +21,12 @@ export default function MobileVideoPreloader() {
     }, FADE_DURATION_MS);
   }, []);
 
-  const ensurePlay = useCallback(() => {
-    const video = videoRef.current;
-    if (!video || dismissedRef.current) return;
-    video.muted = true;
-    if (video.paused) {
-      const p = video.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {
-          // Se o sistema bloquear autoplay (ex: modo economia de energia), fecha rápido
-          window.setTimeout(dismiss, 700);
-        });
-      }
-    }
-  }, [dismiss]);
-
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 767px)");
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    // No desktop ou com movimento reduzido, desmonta de imediato
     if (!mobileQuery.matches || reducedMotion) {
       setMounted(false);
       return;
@@ -52,16 +35,34 @@ export default function MobileVideoPreloader() {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Dispara play imediatamente sem esperar timeout
-    ensurePlay();
+    const video = videoRef.current;
+    if (video) {
+      video.defaultMuted = true;
+      video.muted = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
 
-    const safetyTimer = window.setTimeout(dismiss, MAX_FALLBACK_MS);
+      // Se já terminou antes da hidratação, encerra suavemente
+      if (video.ended) {
+        dismiss();
+      } else if (video.paused) {
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            // Não descarta em AbortError; deixa o vídeo continuar ou o usuário tocar para iniciar
+          });
+        }
+      }
+    }
+
+    const safetyTimer = window.setTimeout(dismiss, SAFETY_TIMEOUT_MS);
 
     return () => {
       window.clearTimeout(safetyTimer);
       document.body.style.overflow = prevOverflow;
     };
-  }, [dismiss, ensurePlay]);
+  }, [dismiss]);
 
   if (!mounted) return null;
 
@@ -74,19 +75,7 @@ export default function MobileVideoPreloader() {
           : "opacity-100 pointer-events-auto"
       }`}
     >
-      {/* Marca discreta instantânea apenas nos primeiros milissegundos antes do frame 1 */}
-      {!playing && (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/hype-logo.png"
-            alt=""
-            className="w-24 h-auto opacity-80 animate-pulse"
-          />
-        </div>
-      )}
-
-      {/* Vídeo já presente no HTML inicial (SSR) com moov no início (faststart) para começar no primeiro instante */}
+      {/* Vídeo sempre 100% visível já no primeiro frame (sem opacity-0 bloqueando o carregamento nativo) */}
       <video
         ref={videoRef}
         src="/videos/mobile-preloader.mp4"
@@ -94,14 +83,9 @@ export default function MobileVideoPreloader() {
         muted
         playsInline
         preload="auto"
-        onLoadedMetadata={ensurePlay}
-        onCanPlay={ensurePlay}
-        onPlaying={() => setPlaying(true)}
         onEnded={dismiss}
         onError={dismiss}
-        className={`w-full h-full object-cover object-center transition-opacity duration-200 ${
-          playing ? "opacity-100" : "opacity-0"
-        }`}
+        className="w-full h-full object-cover object-center"
       />
 
       {/* Botão discreto para pular em 1 toque */}
