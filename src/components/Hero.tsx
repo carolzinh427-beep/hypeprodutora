@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { SiteConfig } from "@/types/site";
-import HeroTitle3D from "./HeroTitle3D";
+import EchoText from "./EchoText";
 import {
   InstagramIcon,
   SoundCloudIcon,
@@ -65,7 +65,39 @@ export default function Hero({ config }: HeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Conteúdo principal centralizado com DJ CR SHEIK */}
           <div className="lg:col-span-7 flex flex-col items-center text-center space-y-4 sm:space-y-5 pt-56 sm:pt-64 lg:pt-0">
-            <HeroTitle3D text={hero.headline} />
+            <div className="flex flex-col items-center gap-2 max-w-full">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/keffiyeh.png"
+                alt=""
+                aria-hidden="true"
+                className="w-12 sm:w-16 h-auto object-contain opacity-95 drop-shadow-[0_6px_18px_rgba(139,92,246,0.45)]"
+              />
+              <h1 className="max-w-full leading-none">
+                <EchoText
+                  text={hero.headline}
+                  echoes={7}
+                  lag={0.22}
+                  offset={24}
+                  direction="right"
+                  fade={0.72}
+                  blur={1}
+                  echoColors={["#38E8C6", "#8B5CF6"]}
+                  echoStyle="solid"
+                  echoScale={1}
+                  mode="both"
+                  trail="auto"
+                  clickBurst
+                  cursorRadius={300}
+                  duration={900}
+                  ease="ease-out"
+                  fontSize="clamp(2.9rem, 11.5vw, 6.2rem)"
+                  fontWeight={900}
+                  color="#F4F7FF"
+                  className="font-display uppercase"
+                />
+              </h1>
+            </div>
 
             <p className="animate-fade-up-delay-1 text-sm sm:text-base lg:text-lg text-sheik-text/90 max-w-lg mx-auto leading-relaxed font-medium drop-shadow-[0_2px_12px_rgba(8,11,20,0.9)]">
               {hero.subheadline}
