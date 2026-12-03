@@ -20,6 +20,9 @@ export default function MusicSection({ config }: MusicSectionProps) {
   const youtubeUploadsPlaylistId = media.youtubeChannelId.startsWith("UC")
     ? `UU${media.youtubeChannelId.slice(2)}`
     : media.youtubeChannelId;
+  const youtubeFeaturedEmbed = `https://www.youtube.com/embed/${encodeURIComponent(
+    media.youtubeFeaturedVideoId
+  )}?rel=0`;
   const youtubeChannelEmbed = `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(
     youtubeUploadsPlaylistId
   )}&rel=0`;
@@ -200,15 +203,28 @@ export default function MusicSection({ config }: MusicSectionProps) {
                 </a>
               </div>
 
-              <div className="p-3 sm:p-4 bg-sheik-black/45">
-                <div className="rounded-2xl overflow-hidden bg-sheik-black border border-sheik-purple/30">
+              <div className="p-3 sm:p-4 bg-sheik-black/45 space-y-3">
+                {/* Capa / Destaque #1 */}
+                <div className="rounded-2xl overflow-hidden bg-sheik-black border border-sheik-purple/30 aspect-video w-full">
+                  <iframe
+                    src={youtubeFeaturedEmbed}
+                    title={`YouTube destaque ${media.youtubeHandle}`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                    className="w-full h-full border-0 block"
+                  />
+                </div>
+
+                {/* Capa / Canal Oficial #2 (Playlist automática do canal) */}
+                <div className="rounded-2xl overflow-hidden bg-sheik-black border border-sheik-purple/30 aspect-video w-full">
                   <iframe
                     src={youtubeChannelEmbed}
                     title={`YouTube oficial ${media.youtubeHandle}`}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                     loading="lazy"
-                    className="w-full h-[300px] sm:h-[420px] border-0 block"
+                    className="w-full h-full border-0 block"
                   />
                 </div>
               </div>

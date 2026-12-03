@@ -54,6 +54,7 @@ export const defaultSiteConfig: SiteConfig = {
     soundcloudUrl: "https://soundcloud.com/crsheikdj",
     soundcloudApiUserUrl: "https://api.soundcloud.com/users/627041562",
     youtubeChannelId: "UCUjYDu-FFKkUjrsgLs71ZnA",
+    youtubeFeaturedVideoId: "gVKernigSfE",
     youtubeChannelUrl: "https://www.youtube.com/channel/UCUjYDu-FFKkUjrsgLs71ZnA",
     youtubeHandle: "@djcrsheik",
     youtubeVideos: [
