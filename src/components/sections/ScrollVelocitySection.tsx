@@ -9,7 +9,7 @@ interface ScrollVelocitySectionProps {
 export default function ScrollVelocitySection({
   config,
 }: ScrollVelocitySectionProps) {
-  const producerUpper = config.brand.producerName.toUpperCase();
+  const artistUpper = config.brand.artistName.toUpperCase();
 
   const brandItemSolid = (
     <span className="inline-flex items-center gap-4 sm:gap-6 px-2">
@@ -20,7 +20,7 @@ export default function ScrollVelocitySection({
         height={78}
         className="h-8 sm:h-12 md:h-14 w-auto object-contain shrink-0 drop-shadow-[0_0_16px_rgba(139,92,246,0.45)]"
       />
-      <span className="text-sheik-text tracking-tight">{producerUpper}</span>
+      <span className="text-sheik-text tracking-tight">{artistUpper}</span>
     </span>
   );
 
@@ -34,13 +34,13 @@ export default function ScrollVelocitySection({
         aria-hidden="true"
         className="h-8 sm:h-12 md:h-14 w-auto object-contain shrink-0 opacity-90 drop-shadow-[0_0_16px_rgba(56,232,198,0.4)]"
       />
-      <span className="tracking-tight">{producerUpper}</span>
+      <span className="tracking-tight">{artistUpper}</span>
     </span>
   );
 
   return (
     <section
-      aria-label={config.brand.producerName}
+      aria-label={`${config.brand.producerName} — ${config.brand.artistName}`}
       className="relative py-8 sm:py-12 bg-sheik-surface overflow-hidden"
     >
       <div className="absolute inset-0 pointer-events-none">
