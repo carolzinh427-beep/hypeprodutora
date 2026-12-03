@@ -100,7 +100,11 @@ async function fetchMonthlyListenersFromApify(artistUrl, apiToken) {
   const now = Date.now();
   const result = {
     monthlyListeners,
+    followers: parseListenersNumber(firstItem?.followers),
     artistName:
+      (firstItem &&
+        typeof firstItem.artist_name === "string" &&
+        firstItem.artist_name) ||
       (firstItem && typeof firstItem.name === "string" && firstItem.name) ||
       defaultSiteConfig.brand.artistName,
     artistUrl,
