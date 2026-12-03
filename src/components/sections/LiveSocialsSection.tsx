@@ -17,7 +17,6 @@ interface LiveSocialsSectionProps {
 
 export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) {
   const { socials } = config;
-  const instagramEmbedUrl = `https://www.instagram.com/${socials.instagramHandle}/embed/`;
 
   const allSocialCards = [
     {
@@ -57,6 +56,10 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
       id="redes"
       className="py-16 sm:py-24 bg-sheik-black relative overflow-hidden"
     >
+      <Script
+        src="https://static.elfsight.com/platform/platform.js"
+        strategy="afterInteractive"
+      />
       <Script src="https://www.tiktok.com/embed.js" strategy="lazyOnload" />
 
       <div className="animate-glow-breathe absolute top-1/4 -left-24 w-80 h-80 rounded-full bg-sheik-purple/15 blur-[120px] pointer-events-none" />
@@ -77,7 +80,7 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
 
         {/* Telas Ao Vivo lado a lado no desktop, empilhadas no mobile */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
-          {/* BLOCO 1: INSTAGRAM OFICIAL (Embed nativo do Instagram — sem selo de terceiros e com contraste 100% legível) */}
+          {/* BLOCO 1: INSTAGRAM AO VIVO (Widget Elfsight oficial conectado ao @crsheikdj em container branco legível) */}
           <Reveal delayMs={80}>
             <div className="rounded-[28px] bg-sheik-card border border-sheik-purple/45 overflow-hidden shadow-glow-purple transition-all duration-300 hover:border-sheik-cyan/50">
               <div className="px-4 sm:px-6 py-4 bg-sheik-surface border-b border-sheik-purple/30 flex items-center justify-between gap-3">
@@ -106,13 +109,9 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
               </div>
 
               <div className="p-3 sm:p-4 bg-sheik-black/45">
-                <div className="rounded-2xl overflow-hidden bg-white border border-sheik-purple/30">
-                  <iframe
-                    src={instagramEmbedUrl}
-                    title={`Instagram oficial @${socials.instagramHandle}`}
-                    className="w-full h-[500px] sm:h-[540px] border-0 block bg-white"
-                    loading="lazy"
-                    scrolling="no"
+                <div className="rounded-2xl overflow-y-auto bg-white text-neutral-900 min-h-[500px] sm:min-h-[540px] max-h-[640px] p-2 sm:p-3 border border-sheik-purple/30">
+                  <div
+                    className={`elfsight-app-${socials.instagramElfsightAppId} w-full`}
                   />
                 </div>
               </div>

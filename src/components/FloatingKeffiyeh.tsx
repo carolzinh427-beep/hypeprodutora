@@ -21,7 +21,7 @@ export default function FloatingKeffiyeh() {
       const scrollY = window.scrollY;
       // Aparece suavemente ao sair do Hero e permanece estático até o final
       const appearOpacity = Math.min(Math.max((scrollY - 240) / 300, 0), 1);
-      el.style.opacity = String((appearOpacity * 0.09).toFixed(3));
+      el.style.opacity = String((appearOpacity * 0.095).toFixed(3));
     };
 
     const onScroll = () => {
@@ -51,7 +51,7 @@ export default function FloatingKeffiyeh() {
         alt=""
         loading="lazy"
         decoding="async"
-        className="w-56 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
+        className="w-64 sm:w-80 md:w-[370px] lg:w-[440px] h-auto object-contain"
       />
     </div>
   );
