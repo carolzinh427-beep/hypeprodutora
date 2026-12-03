@@ -199,9 +199,9 @@ export const defaultSiteConfig: SiteConfig = {
     shows: [],
   },
   booking: {
-    title: "Contrate pela Hype",
+    title: "Contrate",
     subtitle:
-      "Booking oficial pela Hype Entretenimento para shows, festivais, eventos privados e publicidade.",
+      "Booking oficial para shows, festivais, eventos privados e publicidade.",
     contacts: [
       {
         id: "bruno-mineiro",
