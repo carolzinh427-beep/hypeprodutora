@@ -125,6 +125,19 @@ body {
   animation: gentlePulse 7s ease-in-out infinite;
 }
 
+/* Remove qualquer controle nativo ou ícone de play em vídeos de preloader (iOS Safari / Android) */
+video.no-native-controls::-webkit-media-controls,
+video.no-native-controls::-webkit-media-controls-enclosure,
+video.no-native-controls::-webkit-media-controls-panel,
+video.no-native-controls::-webkit-media-controls-play-button,
+video.no-native-controls::-webkit-media-controls-start-playback-button,
+video.no-native-controls::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

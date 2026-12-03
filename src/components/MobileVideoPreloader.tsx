@@ -3,16 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const PRELOADER_VIDEO_SRC = "/videos/preloader-v2.mp4";
-const STALL_SAFETY_MS = 9000;
+const STALL_SAFETY_MS = 7000;
 const VIDEO_FADE_OUT_MS = 550;
 const SITE_FADE_IN_MS = 650;
 
 type Phase = "playing" | "video-fade-out" | "site-fade-in" | "done";
 
-const INSTANT_PLAY_SCRIPT = `(function(){try{if(window.innerWidth>=768)return;var m=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(m)return;var v=document.getElementById('hype-preloader-video');if(!v)return;v.defaultMuted=true;v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}})();`;
+// Renderizado em HTML puro no SSR para preservar o atributo `muted` desde o byte 0
+// (corrige bug do React 18 que omite `muted` no SSR e faz o Safari exibir botão de play).
+const RAW_VIDEO_HTML = `<video id="hype-preloader-video" src="${PRELOADER_VIDEO_SRC}" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback class="no-native-controls w-full h-full object-cover object-center pointer-events-none select-none"></video>`;
+
+const INSTANT_PLAY_SCRIPT = `(function(){try{if(window.innerWidth>=768)return;var m=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(m)return;var v=document.getElementById('hype-preloader-video');if(!v)return;v.defaultMuted=true;v.muted=true;v.controls=false;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}})();`;
 
 export default function MobileVideoPreloader() {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState<Phase>("playing");
   const transitioningRef = useRef(false);
 
@@ -49,29 +52,46 @@ export default function MobileVideoPreloader() {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const video = videoRef.current;
+    const video = document.getElementById(
+      "hype-preloader-video"
+    ) as HTMLVideoElement | null;
+
+    const handleEnded = () => startCinemaTransition();
+    const handleError = () => startCinemaTransition();
+
     if (video) {
       video.defaultMuted = true;
       video.muted = true;
+      video.controls = false;
       video.setAttribute("muted", "");
       video.setAttribute("playsinline", "");
       video.setAttribute("webkit-playsinline", "");
+
+      video.addEventListener("ended", handleEnded);
+      video.addEventListener("error", handleError);
 
       if (video.ended) {
         startCinemaTransition();
       } else if (video.paused) {
         const playPromise = video.play();
         if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(() => {
-            // Não corta o vídeo em AbortError
+          playPromise.catch((err) => {
+            // Se o aparelho (ex: Modo Economia do iOS) bloquear autoplay, faz fade out imediato sem exibir botão de play
+            if (err && err.name === "NotAllowedError") {
+              startCinemaTransition();
+            }
           });
         }
       }
+    } else {
+      startCinemaTransition();
     }
 
-    // Segurança apenas se o vídeo travar sem nunca conseguir iniciar (currentTime === 0)
+    // Segurança caso o vídeo não consiga iniciar na rede
     const stallTimer = window.setTimeout(() => {
-      const v = videoRef.current;
+      const v = document.getElementById(
+        "hype-preloader-video"
+      ) as HTMLVideoElement | null;
       if (!v || (v.paused && v.currentTime === 0)) {
         startCinemaTransition();
       }
@@ -79,6 +99,10 @@ export default function MobileVideoPreloader() {
 
     return () => {
       window.clearTimeout(stallTimer);
+      if (video) {
+        video.removeEventListener("ended", handleEnded);
+        video.removeEventListener("error", handleError);
+      }
       document.body.style.overflow = prevOverflow;
     };
   }, [startCinemaTransition]);
@@ -94,42 +118,22 @@ export default function MobileVideoPreloader() {
       style={{
         transitionDuration: `${SITE_FADE_IN_MS}ms`,
       }}
-      className={`md:hidden fixed inset-0 z-[100] h-[100svh] w-screen overflow-hidden bg-sheik-black transition-opacity ease-out ${
+      className={`md:hidden fixed inset-0 z-[100] h-[100svh] w-screen overflow-hidden bg-sheik-black transition-opacity ease-out select-none ${
         isBackdropFading
           ? "opacity-0 pointer-events-none"
           : "opacity-100 pointer-events-auto"
       }`}
     >
-      {/* Vídeo inicia de imediato no parse do HTML (faststart + script inline) e faz fade out ao terminar */}
-      <video
-        id="hype-preloader-video"
-        ref={videoRef}
-        src={PRELOADER_VIDEO_SRC}
-        autoPlay
-        muted
-        playsInline
-        preload="auto"
-        onEnded={startCinemaTransition}
-        onError={startCinemaTransition}
+      <div
         style={{
           transitionDuration: `${VIDEO_FADE_OUT_MS}ms`,
         }}
-        className={`w-full h-full object-cover object-center transition-opacity ease-out ${
+        className={`w-full h-full transition-opacity ease-out ${
           isVideoFading ? "opacity-0" : "opacity-100"
         }`}
+        dangerouslySetInnerHTML={{ __html: RAW_VIDEO_HTML }}
       />
       <script dangerouslySetInnerHTML={{ __html: INSTANT_PLAY_SCRIPT }} />
-
-      {/* Botão discreto para pular em 1 toque */}
-      {phase === "playing" && (
-        <button
-          type="button"
-          onClick={startCinemaTransition}
-          className="absolute top-5 right-4 z-10 px-3.5 py-1.5 rounded-full bg-sheik-black/60 backdrop-blur-md border border-sheik-purple/45 text-[11px] font-bold uppercase tracking-widest text-sheik-text/90 hover:border-sheik-cyan hover:text-sheik-cyan transition-colors"
-        >
-          Pular
-        </button>
-      )}
     </div>
   );
 }
