@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SiteConfig, StatItem } from "@/types/site";
 import Reveal from "../Reveal";
+import SpotifyMonthlyListeners from "../SpotifyMonthlyListeners";
 
 interface StatsSectionProps {
   config: SiteConfig;
@@ -73,7 +74,6 @@ function AnimatedStatCard({
 
   return (
     <div className="relative p-7 sm:p-9 rounded-3xl bg-sheik-card border border-sheik-purple/45 hover:border-sheik-cyan hover:-translate-y-1 hover:shadow-glow transition-all duration-300 flex flex-col justify-between gap-4 overflow-hidden">
-      {/* Barra vertical turquesa inspirada nos cards do Rider Técnico */}
       <span className="absolute left-0 inset-y-5 w-1.5 rounded-r-full bg-sheik-cyan" />
       <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-sheik-purple/20 blur-3xl pointer-events-none" />
 
@@ -117,7 +117,7 @@ export default function StatsSection({ config }: StatsSectionProps) {
       id="numeros"
       className="py-16 sm:py-24 bg-sheik-surface border-t border-sheik-purple/25 relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-sheik-gradient">
@@ -140,6 +140,14 @@ export default function StatsSection({ config }: StatsSectionProps) {
             </Reveal>
           ))}
         </div>
+
+        {/* Ouvintes mensais do Spotify (via API backend Apify com cache de 24h) */}
+        <Reveal delayMs={200}>
+          <SpotifyMonthlyListeners
+            artistId={config.media.spotifyArtistId}
+            spotifyUrl={config.media.spotifyArtistUrl}
+          />
+        </Reveal>
       </div>
     </section>
   );
