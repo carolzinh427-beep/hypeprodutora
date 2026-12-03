@@ -146,6 +146,7 @@ export const defaultSiteConfig: SiteConfig = {
     handle: "@crsheikconvida",
     instagramUrl:
       "https://www.instagram.com/crsheikconvida?hvrq=MWw5eW1vMGtmemdqZQ==",
+    elfsightAppId: "9c1d3eae-290a-40de-a289-b04ef10399e3",
     highlightNumber: "+ de 2 mil",
     highlightLabel: "pessoas já fizeram parte dessa experiência",
     description:

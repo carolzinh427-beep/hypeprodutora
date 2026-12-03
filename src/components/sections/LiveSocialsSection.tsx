@@ -57,7 +57,8 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
       className="py-16 sm:py-24 bg-sheik-black relative overflow-hidden"
     >
       <Script
-        src="https://static.elfsight.com/platform/platform.js"
+        id="elfsight-platform"
+        src="https://elfsightcdn.com/platform.js"
         strategy="afterInteractive"
       />
       <Script src="https://www.tiktok.com/embed.js" strategy="lazyOnload" />

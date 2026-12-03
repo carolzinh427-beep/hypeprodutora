@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import Script from "next/script";
 import { SiteConfig } from "@/types/site";
 import { InstagramIcon } from "../SocialIcons";
 import Reveal from "../Reveal";
@@ -15,10 +18,16 @@ export default function LabelSection({ config }: LabelSectionProps) {
       id="label"
       className="py-16 sm:py-24 bg-sheik-black relative overflow-hidden"
     >
+      <Script
+        id="elfsight-platform"
+        src="https://elfsightcdn.com/platform.js"
+        strategy="afterInteractive"
+      />
+
       <div className="animate-glow-breathe absolute top-1/2 -left-24 -translate-y-1/2 w-80 h-80 rounded-full bg-sheik-purple/18 blur-[120px] pointer-events-none" />
       <div className="animate-glow-breathe absolute bottom-0 -right-24 w-72 h-72 rounded-full bg-sheik-cyan/14 blur-[120px] pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <Reveal>
           <div className="relative rounded-3xl bg-sheik-surface border border-sheik-purple/50 overflow-hidden shadow-glow-purple sheik-orbit-rings">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
@@ -93,6 +102,47 @@ export default function LabelSection({ config }: LabelSectionProps) {
             </div>
           </div>
         </Reveal>
+
+        {/* Feed Ao Vivo do Instagram @crsheikconvida (Widget Elfsight) */}
+        {label.elfsightAppId && (
+          <Reveal delayMs={120}>
+            <div className="rounded-[28px] bg-sheik-card border border-sheik-purple/45 overflow-hidden shadow-glow-purple transition-all duration-300 hover:border-sheik-cyan/50">
+              <div className="px-4 sm:px-6 py-4 bg-sheik-surface border-b border-sheik-purple/30 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-9 h-9 rounded-full bg-sheik-gradient text-sheik-black flex items-center justify-center shrink-0">
+                    <InstagramIcon className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="text-sm sm:text-base font-bold text-sheik-text block truncate">
+                      {label.handle}
+                    </span>
+                    <span className="text-xs text-sheik-subtle block">
+                      Instagram Oficial • Edições & Bastidores
+                    </span>
+                  </div>
+                </div>
+
+                <a
+                  href={label.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-full bg-sheik-gradient text-sheik-black text-[11px] font-extrabold uppercase tracking-wider shrink-0 hover:scale-[1.03] transition-transform"
+                >
+                  Seguir
+                </a>
+              </div>
+
+              <div className="p-3 sm:p-4 bg-sheik-black/45">
+                <div className="rounded-2xl overflow-hidden bg-white text-neutral-900 p-2 sm:p-3 border border-sheik-purple/30">
+                  <div
+                    className={`elfsight-app-${label.elfsightAppId} w-full`}
+                    data-elfsight-app-lazy
+                  />
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

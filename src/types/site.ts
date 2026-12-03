@@ -114,6 +114,7 @@ export interface SiteConfig {
     title: string;
     handle: string;
     instagramUrl: string;
+    elfsightAppId: string;
     highlightNumber: string;
     highlightLabel: string;
     description: string;
