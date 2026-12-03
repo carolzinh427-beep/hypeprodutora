@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const PRELOADER_VIDEO_SRC = "/videos/preloader-v2.mp4";
-const PRELOADER_DURATION_MS = 3000;
+const PRELOADER_VIDEO_SRC = "/videos/preloader-v3.mp4";
+const MAX_DURATION_MS = 4000;
 const VIDEO_FADE_OUT_MS = 550;
 const SITE_FADE_IN_MS = 650;
 
@@ -19,7 +19,7 @@ declare global {
 // (corrige bug do React 18 que omite `muted` no SSR e faz o Safari exibir botão de play).
 const RAW_VIDEO_HTML = `<video id="hype-preloader-video" src="${PRELOADER_VIDEO_SRC}" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback class="no-native-controls w-full h-full object-cover object-center pointer-events-none select-none"></video>`;
 
-// Marca o instante exato em que o preloader começou (antes da hidratação) e dispara o play.
+// Marca o instante exato de abertura da página e dispara o play antes da hidratação do JS.
 const INSTANT_PLAY_SCRIPT = `(function(){try{window.__hypePreloaderStart=performance.now();if(window.innerWidth>=768)return;var m=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(m)return;var v=document.getElementById('hype-preloader-video');if(!v)return;v.defaultMuted=true;v.muted=true;v.controls=false;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}})();`;
 
 export default function MobileVideoPreloader() {
@@ -63,26 +63,48 @@ export default function MobileVideoPreloader() {
       "hype-preloader-video"
     ) as HTMLVideoElement | null;
 
+    const handleEnded = () => startCinemaTransition();
+    const handleError = () => startCinemaTransition();
+
     if (video) {
       video.defaultMuted = true;
       video.muted = true;
       video.controls = false;
-      if (video.paused && !video.ended) {
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+
+      video.addEventListener("ended", handleEnded);
+      video.addEventListener("error", handleError);
+
+      if (video.ended) {
+        startCinemaTransition();
+      } else if (video.paused) {
         const playPromise = video.play();
         if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(() => {});
+          playPromise.catch((err) => {
+            if (err && err.name === "NotAllowedError") {
+              startCinemaTransition();
+            }
+          });
         }
       }
+    } else {
+      startCinemaTransition();
     }
 
-    // Duração fixa de 3s contados desde o início real do carregamento
+    // Limite máximo de segurança a partir do início real da página
     const startedAt = window.__hypePreloaderStart ?? performance.now();
     const elapsed = performance.now() - startedAt;
-    const remaining = Math.max(0, PRELOADER_DURATION_MS - elapsed);
-    const timer = window.setTimeout(startCinemaTransition, remaining);
+    const remaining = Math.max(0, MAX_DURATION_MS - elapsed);
+    const safetyTimer = window.setTimeout(startCinemaTransition, remaining);
 
     return () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(safetyTimer);
+      if (video) {
+        video.removeEventListener("ended", handleEnded);
+        video.removeEventListener("error", handleError);
+      }
       document.body.style.overflow = prevOverflow;
     };
   }, [startCinemaTransition]);
