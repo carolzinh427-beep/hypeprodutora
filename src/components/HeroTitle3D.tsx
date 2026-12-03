@@ -4,13 +4,11 @@ interface HeroTitle3DProps {
 
 /**
  * Tipografia 3D metálica condensada e arqueada para o Hero,
- * inspirada em efeitos de extrusão metálica chanfrada e estilizada
- * exclusivamente nas cores oficiais do site (azul-noite, roxo, turquesa e verde-menta).
+ * com o Keffiyeh coroando a letra "S" de SHEIK nas cores oficiais do site.
  */
 export default function HeroTitle3D({ text }: HeroTitle3DProps) {
   const displayText = text.toUpperCase();
 
-  // Camadas de extrusão 3D do fundo para a frente (roxo profundo -> violeta -> turquesa -> menta)
   const extrusionLayers = [
     { dy: 20, fill: "#060811", stroke: "#060811", strokeWidth: 10 },
     { dy: 18, fill: "#1A123D", stroke: "#1A123D", strokeWidth: 9 },
@@ -33,23 +31,24 @@ export default function HeroTitle3D({ text }: HeroTitle3DProps) {
   };
 
   return (
-    <h1 className="animate-fade-up w-full max-w-[680px] select-none" aria-label={displayText}>
+    <h1
+      className="animate-fade-up w-full max-w-[680px] select-none"
+      aria-label={displayText}
+    >
       <span className="sr-only">{displayText}</span>
       <svg
-        viewBox="0 0 920 245"
+        viewBox="0 0 920 275"
         className="w-full h-auto overflow-visible drop-shadow-[0_14px_28px_rgba(8,11,20,0.9)]"
         role="img"
         aria-hidden="true"
       >
         <defs>
-          {/* Arco suave superior inspirado na referência */}
           <path
             id="sheik-hero-arch"
-            d="M 38 188 Q 460 118 882 188"
+            d="M 38 220 Q 460 150 882 220"
             fill="none"
           />
 
-          {/* Face metálica escovada com reflexo frio nas cores do site */}
           <linearGradient id="sheik-chrome-face" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#F4F7FF" />
             <stop offset="22%" stopColor="#B8C7EA" />
@@ -59,14 +58,12 @@ export default function HeroTitle3D({ text }: HeroTitle3DProps) {
             <stop offset="100%" stopColor="#38E8C6" />
           </linearGradient>
 
-          {/* Borda chanfrada luminosa (roxo claro -> branco -> turquesa) */}
           <linearGradient id="sheik-bevel-rim" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="#FFFFFF" />
             <stop offset="48%" stopColor="#A78BFA" />
             <stop offset="100%" stopColor="#38E8C6" />
           </linearGradient>
 
-          {/* Textura sutil de aço escovado diagonal */}
           <pattern
             id="sheik-brushed-metal"
             width="10"
@@ -94,7 +91,6 @@ export default function HeroTitle3D({ text }: HeroTitle3DProps) {
             />
           </pattern>
 
-          {/* Brilho ambiente roxo/turquesa atrás da extrusão */}
           <filter id="sheik-3d-glow" x="-15%" y="-25%" width="130%" height="160%">
             <feGaussianBlur stdDeviation="8" result="blur" />
             <feMerge>
@@ -103,6 +99,19 @@ export default function HeroTitle3D({ text }: HeroTitle3DProps) {
             </feMerge>
           </filter>
         </defs>
+
+        {/* Keffiyeh coroando exatamente a letra "S" de SHEIK */}
+        <g transform="translate(492, 16) rotate(4)">
+          <image
+            href="/images/keffiyeh.png"
+            x="0"
+            y="0"
+            width="104"
+            height="96"
+            preserveAspectRatio="xMidYMid meet"
+            opacity="0.96"
+          />
+        </g>
 
         {/* Halo luminoso suave atrás da extrusão */}
         <g transform="translate(0, 14)" opacity="0.45" filter="url(#sheik-3d-glow)">
@@ -148,7 +157,7 @@ export default function HeroTitle3D({ text }: HeroTitle3DProps) {
           </textPath>
         </text>
 
-        {/* Sobreposição de textura metálica escovada na face frontal */}
+        {/* Textura metálica escovada na face frontal */}
         <text
           {...baseTextProps}
           fill="url(#sheik-brushed-metal)"

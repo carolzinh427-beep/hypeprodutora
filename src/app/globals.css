@@ -126,115 +126,123 @@ body {
 }
 
 /* ============================================================
-   PRELOADER CINEMATOGRÁFICO KEFFIYEH + HYPE (3.0s GPU-ONLY)
-   Etapa 1 (0%–28%): Super close-up da trama do Keffiyeh
-   Etapa 2 (28%–57%): Cortina do tecido abre do centro revelando a logo HYPE
-   Etapa 3 (57%–100%): Zoom-out fluido revelando o Keffiyeh completo + fade out
+   PRELOADER LEVE E FLUIDO KEFFIYEH + HYPE (5.0s • 100% GPU)
+   Usa apenas transform (translate3d/scale) e opacity — zero travamento
+   0%–28%: Cortina leve se abre suavemente revelando a logo HYPE
+   28%–68%: Logo HYPE diminui no centro até sumir enquanto o Keffiyeh
+            surge como se fosse a cortina e as cortinas se dissolvem
+   68%–100%: Keffiyeh se assenta e dissolve suavemente revelando o Hero
    ============================================================ */
-@keyframes preloaderCurtainLeft {
+.keffiyeh-curtain-weave {
+  background-color: #080B14;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(244, 247, 255, 0.14) 0px,
+      rgba(244, 247, 255, 0.14) 6px,
+      transparent 6px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(244, 247, 255, 0.1) 0px,
+      rgba(244, 247, 255, 0.1) 6px,
+      transparent 6px,
+      transparent 16px
+    ),
+    radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.12), rgba(8, 11, 20, 0.92));
+}
+
+@keyframes preloaderCurtainLeft5s {
   0% {
-    transform: translate3d(0, 0, 0) scale(1.18);
-    clip-path: inset(0 0 0 0);
+    transform: translate3d(0%, 0, 0);
+    opacity: 1;
+  }
+  12% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 1;
+  }
+  44% {
+    transform: translate3d(-62%, 0, 0);
+    opacity: 0.85;
+  }
+  72% {
+    transform: translate3d(-105%, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-108%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes preloaderCurtainRight5s {
+  0% {
+    transform: translate3d(0%, 0, 0);
+    opacity: 1;
+  }
+  12% {
+    transform: translate3d(4%, 0, 0);
+    opacity: 1;
+  }
+  44% {
+    transform: translate3d(62%, 0, 0);
+    opacity: 0.85;
+  }
+  72% {
+    transform: translate3d(105%, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(108%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes preloaderLogoShrink5s {
+  0%, 8% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.88);
   }
   26% {
+    opacity: 1;
     transform: translate3d(0, 0, 0) scale(1.06);
-    clip-path: inset(0 0 0 0);
   }
-  56% {
-    transform: translate3d(-104%, 0, 0) scale(1.02);
-    clip-path: inset(0 6% 0 0);
-  }
-  100% {
-    transform: translate3d(-110%, 0, 0) scale(1);
-    clip-path: inset(0 100% 0 0);
-  }
-}
-
-@keyframes preloaderCurtainRight {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1.18);
-    clip-path: inset(0 0 0 0);
-  }
-  26% {
-    transform: translate3d(0, 0, 0) scale(1.06);
-    clip-path: inset(0 0 0 0);
-  }
-  56% {
-    transform: translate3d(104%, 0, 0) scale(1.02);
-    clip-path: inset(0 0 0 6%);
-  }
-  100% {
-    transform: translate3d(110%, 0, 0) scale(1);
-    clip-path: inset(0 0 0 100%);
-  }
-}
-
-@keyframes preloaderSeamGlow {
-  0%, 20% {
-    opacity: 0;
-    transform: scaleY(0.15);
-  }
-  30% {
+  42% {
     opacity: 1;
-    transform: scaleY(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
-  48% {
+  68% {
     opacity: 0;
-    transform: scaleY(1.15);
+    transform: translate3d(0, 0, 0) scale(0.14);
   }
   100% {
     opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.1);
   }
 }
 
-@keyframes preloaderLogoReveal {
-  0%, 24% {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.76);
-  }
-  48% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1.08);
-  }
-  62% {
-    opacity: 1;
-    transform: translate3d(0, 18px, 0) scale(0.96);
-  }
-  82% {
-    opacity: 1;
-    transform: translate3d(0, 22px, 0) scale(0.92);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(0, 6px, 0) scale(0.84);
-  }
-}
-
-@keyframes preloaderKeffiyehZoomOut {
+@keyframes preloaderKeffiyehCurtain5s {
   0%, 34% {
     opacity: 0;
-    transform: translate3d(0, 0, 0) scale(2.9);
+    transform: translate3d(0, 12px, 0) scale(1.42);
   }
-  46% {
-    opacity: 0.92;
-    transform: translate3d(0, 0, 0) scale(2.25);
+  58% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.04);
   }
   78% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
-  86% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(0.98);
-  }
   100% {
     opacity: 0;
-    transform: translate3d(0, -18px, 0) scale(0.92);
+    transform: translate3d(0, -16px, 0) scale(0.92);
   }
 }
 
-@keyframes preloaderBackdropFade {
-  0%, 80% {
+@keyframes preloaderBackdropFade5s {
+  0%, 82% {
     opacity: 1;
   }
   100% {
@@ -243,27 +251,23 @@ body {
 }
 
 .preloader-backdrop {
-  animation: preloaderBackdropFade 3000ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: preloaderBackdropFade5s 5000ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 .preloader-curtain-left {
-  animation: preloaderCurtainLeft 3000ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation: preloaderCurtainLeft5s 5000ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
 }
 
 .preloader-curtain-right {
-  animation: preloaderCurtainRight 3000ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
-}
-
-.preloader-seam-glow {
-  animation: preloaderSeamGlow 3000ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: preloaderCurtainRight5s 5000ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
 }
 
 .preloader-logo {
-  animation: preloaderLogoReveal 3000ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: preloaderLogoShrink5s 5000ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
 }
 
 .preloader-keffiyeh {
-  animation: preloaderKeffiyehZoomOut 3000ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: preloaderKeffiyehCurtain5s 5000ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
