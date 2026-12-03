@@ -432,6 +432,7 @@ const EchoText = ({
       <span
         className="echo-text__echo echo-text__echo--front"
         data-echo-index="0"
+        data-text={text}
         ref={element => {
           copyRefs.current[0] = element;
         }}

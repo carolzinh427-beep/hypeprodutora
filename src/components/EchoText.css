@@ -2,8 +2,8 @@
   position: relative;
   display: inline-block;
   white-space: nowrap;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+  line-height: 0.94;
+  letter-spacing: 0.015em;
   user-select: none;
   contain: layout style;
   font-kerning: normal;
@@ -39,6 +39,46 @@
   filter: none;
   text-shadow: 0 6px 24px rgba(8, 11, 20, 0.85);
   will-change: transform;
+}
+
+/* Estilo 3D metálico chanfrado anterior nas cores oficiais (roxo -> turquesa -> menta) */
+.echo-text--metallic .echo-text__echo--front {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #c6d4f0 24%,
+    #f8fbff 48%,
+    #8fa4cf 72%,
+    #d6e5ff 86%,
+    #38e8c6 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: max(1px, 0.016em) rgba(244, 247, 255, 0.72);
+  text-shadow: none;
+}
+
+.echo-text--metallic .echo-text__echo--front::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #13192e;
+  -webkit-text-fill-color: #13192e;
+  -webkit-text-stroke: max(1.5px, 0.025em) #080b14;
+  text-shadow:
+    0 1px 0 #8b5cf6,
+    0 2px 0 #7c5cfa,
+    0 3px 0 #38e8c6,
+    0 4px 0 #45e68d,
+    0 5px 0 #4c2d9e,
+    0 6px 0 #281959,
+    0 7px 0 #1a123d,
+    0 8px 0 #080b14,
+    0 12px 22px rgba(8, 11, 20, 0.92),
+    0 0 26px rgba(139, 92, 246, 0.45);
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

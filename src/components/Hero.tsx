@@ -94,7 +94,7 @@ export default function Hero({ config }: HeroProps) {
                   fontSize="clamp(2.9rem, 11.5vw, 6.2rem)"
                   fontWeight={900}
                   color="#F4F7FF"
-                  className="font-display uppercase"
+                  className="font-display uppercase echo-text--metallic"
                 />
               </h1>
             </div>
