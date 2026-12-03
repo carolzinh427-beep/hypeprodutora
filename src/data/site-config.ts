@@ -196,12 +196,12 @@ export const defaultSiteConfig: SiteConfig = {
       {
         id: "hugo-santos",
         name: "Hugo Santos",
-        role: "Comercial • Hype Entretenimento",
+        role: "Comercial",
         phoneDisplay: "(27) 99772-0723",
         whatsappNumber: "5527997720723",
         whatsappUrl: "https://wa.me/5527997720723",
         defaultMessage:
-          "Olá Hugo! Vim pelo site oficial da Hype Entretenimento e gostaria de consultar disponibilidade de data para evento.",
+          "Olá Hugo! Vim pelo site oficial do DJ CR Sheik e gostaria de consultar disponibilidade de data para evento.",
       },
     ],
   },
