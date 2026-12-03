@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { SiteConfig } from "@/types/site";
+import HeroTitle3D from "./HeroTitle3D";
 import {
   InstagramIcon,
   SoundCloudIcon,
@@ -63,10 +64,8 @@ export default function Hero({ config }: HeroProps) {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Conteúdo principal sem tags */}
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6 pt-56 sm:pt-72 lg:pt-0">
-            <h1 className="animate-fade-up text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black uppercase tracking-tight leading-[0.95] text-sheik-gradient drop-shadow-[0_6px_24px_rgba(8,11,20,0.85)]">
-              {hero.headline}
-            </h1>
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 pt-52 sm:pt-64 lg:pt-0">
+            <HeroTitle3D text={hero.headline} />
 
             <p className="animate-fade-up-delay-1 text-sm sm:text-base lg:text-lg text-sheik-text/90 max-w-xl leading-relaxed font-medium drop-shadow-[0_2px_12px_rgba(8,11,20,0.9)]">
               {hero.subheadline}

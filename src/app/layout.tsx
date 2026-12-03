@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Saira_Condensed } from "next/font/google";
 import "./globals.css";
 import { defaultSiteConfig } from "@/data/site-config";
 import Header from "@/components/Header";
@@ -16,6 +17,13 @@ const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
   weight: "100 900",
+});
+
+const sairaCondensed = Saira_Condensed({
+  subsets: ["latin"],
+  weight: ["800", "900"],
+  variable: "--font-saira-condensed",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -43,7 +51,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-sheik-black text-sheik-text min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} ${sairaCondensed.variable} antialiased bg-sheik-black text-sheik-text min-h-screen flex flex-col`}
       >
         <Header config={defaultSiteConfig} />
         <div className="flex-1">{children}</div>
