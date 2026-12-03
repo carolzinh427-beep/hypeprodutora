@@ -31,7 +31,7 @@ export const defaultSiteConfig: SiteConfig = {
     title: "Pressão de pista do início ao fim",
     lead: "Natural do Espírito Santo, DJ CR Sheik une técnica nas pick-ups, leitura de pista afiada e lançamentos que dominam o funk capixaba.",
     paragraphs: [
-      "Com produções próprias, sets explosivos e forte presença no microfone, CR Sheik entrega um show pensado para manter o público conectado do primeiro beat ao encerramento.",
+      "Com produções próprias, sets explosivos e forte presença no microfone, DJ CR Sheik entrega um show pensado para manter o público conectado do primeiro beat ao encerramento.",
       "Do clube fechado aos grandes festivais e eventos open air, o repertório transita entre seus lançamentos autorais, megas, ritmadas e grandes hits que incendeiam qualquer pista.",
     ],
     highlights: [
@@ -52,7 +52,7 @@ export const defaultSiteConfig: SiteConfig = {
     spotifyPlaylistId: "522MXWZ3pHSPf21zWH9bsi",
     spotifyPlaylistEmbedUrl:
       "https://open.spotify.com/embed/playlist/522MXWZ3pHSPf21zWH9bsi?utm_source=generator&si=d7b00d4a319942fc",
-    spotifyPlaylistTitle: "Playlist do DJ Sheik",
+    spotifyPlaylistTitle: "Playlist do DJ CR Sheik",
     soundcloudUrl: "https://on.soundcloud.com/UZyUfwplzqaSieSo5U",
     soundcloudApiUserUrl: "https://api.soundcloud.com/users/627041562",
     youtubeChannelUrl: "https://youtube.com/@djcrsheik?si=pg5xn02wF536kqhY",
