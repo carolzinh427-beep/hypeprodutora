@@ -4,9 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const PRELOADER_VIDEO_SRC = "/videos/preloader-v3.mp4";
 // Se o aparelho bloquear autoplay (ex: Modo Pouca Energia do iOS), libera o site suavemente sem exibir botão de play
-const STALL_TIMEOUT_MS = 2500;
-const PLAYBACK_MAX_MS = 4500;
-const VIDEO_FADE_IN_MS = 160;
+const STALL_TIMEOUT_MS = 3000;
+const PLAYBACK_MAX_MS = 5000;
+const VIDEO_FADE_IN_MS = 80;
 const VIDEO_FADE_OUT_MS = 550;
 const SITE_FADE_IN_MS = 650;
 
@@ -27,7 +27,6 @@ export default function MobileVideoPreloader() {
     if (transitioningRef.current) return;
     transitioningRef.current = true;
 
-    // Se nunca chegou a mostrar o vídeo, faz fade in direto do site sem atraso extra
     if (!hasStartedRef.current) {
       document.body.style.overflow = "";
       setPhase("site-fade-in");
@@ -37,7 +36,7 @@ export default function MobileVideoPreloader() {
       return;
     }
 
-    // 1. Fade out suave do vídeo para o fundo escuro (#080B14)
+    // 1. Fade out suave do vídeo completo para o fundo escuro (#080B14)
     setPhase("video-fade-out");
 
     // 2. Fade in suave revelando o site
@@ -85,6 +84,7 @@ export default function MobileVideoPreloader() {
     video.removeAttribute("controls");
 
     let playbackCapTimer: number | null = null;
+    let rewound = false;
 
     const markStarted = () => {
       if (hasStartedRef.current || transitioningRef.current) return;
@@ -98,18 +98,21 @@ export default function MobileVideoPreloader() {
       }
     };
 
-    const tryPlay = () => {
-      if (transitioningRef.current || !video) return;
+    const startFromBeginning = () => {
+      if (transitioningRef.current || hasStartedRef.current || !video) return;
       video.muted = true;
       video.controls = false;
-      if (video.ended) {
-        startCinemaTransition();
-        return;
+
+      // Garante que o vídeo sempre comece do quadro 0 (0.00s) antes de aparecer na tela
+      if (!rewound && video.readyState >= 1) {
+        try {
+          video.currentTime = 0;
+          rewound = true;
+        } catch {
+          // Ignora se ainda não puder fazer seek
+        }
       }
-      if (!video.paused && video.currentTime > 0) {
-        markStarted();
-        return;
-      }
+
       const p = video.play();
       if (p && typeof p.then === "function") {
         p.then(() => {
@@ -117,34 +120,28 @@ export default function MobileVideoPreloader() {
             markStarted();
           }
         }).catch(() => {
-          // Mantém vídeo invisível (opacity-0) até canplay ou stallTimer — nunca exibe botão de play
+          // Aguarda loadeddata/canplay ou stallTimer sem exibir botão de play
         });
       }
     };
 
     const handlePlaying = () => markStarted();
-    const handleTimeUpdate = () => {
-      if (video.currentTime > 0.02) {
-        markStarted();
-      }
-    };
     const handleEnded = () => startCinemaTransition();
     const handleError = () => startCinemaTransition();
 
-    video.addEventListener("loadedmetadata", tryPlay);
-    video.addEventListener("loadeddata", tryPlay);
-    video.addEventListener("canplay", tryPlay);
+    video.addEventListener("loadedmetadata", startFromBeginning);
+    video.addEventListener("loadeddata", startFromBeginning);
+    video.addEventListener("canplay", startFromBeginning);
     video.addEventListener("playing", handlePlaying);
-    video.addEventListener("timeupdate", handleTimeUpdate);
     video.addEventListener("ended", handleEnded);
     video.addEventListener("error", handleError);
 
     if (video.readyState === 0) {
       video.load();
+    } else {
+      startFromBeginning();
     }
-    tryPlay();
 
-    // Segurança: se após 2.5s o dispositivo não iniciou o vídeo, revela o site sem exibir play
     const stallTimer = window.setTimeout(() => {
       if (!hasStartedRef.current) {
         startCinemaTransition();
@@ -156,11 +153,10 @@ export default function MobileVideoPreloader() {
       if (playbackCapTimer !== null) {
         window.clearTimeout(playbackCapTimer);
       }
-      video.removeEventListener("loadedmetadata", tryPlay);
-      video.removeEventListener("loadeddata", tryPlay);
-      video.removeEventListener("canplay", tryPlay);
+      video.removeEventListener("loadedmetadata", startFromBeginning);
+      video.removeEventListener("loadeddata", startFromBeginning);
+      video.removeEventListener("canplay", startFromBeginning);
       video.removeEventListener("playing", handlePlaying);
-      video.removeEventListener("timeupdate", handleTimeUpdate);
       video.removeEventListener("ended", handleEnded);
       video.removeEventListener("error", handleError);
       document.body.style.overflow = prevOverflow;
@@ -182,10 +178,9 @@ export default function MobileVideoPreloader() {
           : "opacity-100 pointer-events-auto"
       }`}
     >
-      {/* Vídeo só fica visível (opacity-100) após estar efetivamente rodando — zero chance de piscar botão de play/pause */}
+      {/* Pré-carrega em silêncio e só inicia a partir do 0.00s quando visível — vídeo 100% completo sem play/pause */}
       <video
         ref={videoRef}
-        autoPlay
         muted
         playsInline
         preload="auto"
@@ -203,7 +198,7 @@ export default function MobileVideoPreloader() {
         <source src={PRELOADER_VIDEO_SRC} type="video/mp4" />
       </video>
 
-      {/* Camada transparente que bloqueia qualquer toque de pausar/abrir controles nativos */}
+      {/* Camada transparente que impede qualquer toque de pausar/exibir controles */}
       <div className="absolute inset-0 z-10" aria-hidden="true" />
     </div>
   );
