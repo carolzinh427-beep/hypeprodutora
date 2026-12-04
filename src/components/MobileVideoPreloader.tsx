@@ -176,7 +176,7 @@ export default function MobileVideoPreloader() {
     <div
       role="presentation"
       style={{ transitionDuration: `${SITE_FADE_IN_MS}ms` }}
-      className={`md:hidden fixed inset-0 z-[100] h-[100svh] w-screen overflow-hidden bg-sheik-black transition-opacity ease-out select-none ${
+      className={`md:hidden fixed inset-0 z-[100] h-viewport w-screen overflow-hidden bg-sheik-black transition-opacity ease-out select-none ${
         isBackdropFading
           ? "opacity-0 pointer-events-none"
           : "opacity-100 pointer-events-auto"

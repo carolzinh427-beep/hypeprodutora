@@ -27,7 +27,7 @@ export default function Hero({ config }: HeroProps) {
   return (
     <section
       id="inicio"
-      className="relative min-h-[100svh] w-full flex items-end lg:items-center overflow-hidden bg-sheik-black pt-24 pb-12 lg:py-24"
+      className="relative min-h-viewport w-full flex items-end lg:items-center overflow-hidden bg-sheik-black pt-24 pb-12 lg:py-24"
     >
       {/* MOBILE: Foto oficial 100% como fundo do Hero */}
       <div className="absolute inset-0 lg:hidden">

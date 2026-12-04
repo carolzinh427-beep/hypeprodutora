@@ -19,6 +19,17 @@ html {
   background-color: #080B14;
   color: #F4F7FF;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+.min-h-viewport {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.h-viewport {
+  height: 100vh;
+  height: 100svh;
 }
 
 body {
@@ -46,6 +57,7 @@ body {
   background: linear-gradient(180deg, #A485FF 0%, #63B3ED 55%, #38E8C6 100%);
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
 }
 
