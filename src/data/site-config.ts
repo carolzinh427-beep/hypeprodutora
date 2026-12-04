@@ -105,7 +105,7 @@ export const defaultSiteConfig: SiteConfig = {
   stats: {
     title: "Alcance & Números",
     subtitle:
-      "Resultados orgânicos da gestão artística e produções da Hype Entretenimento nas plataformas de streaming e redes sociais.",
+      "Resultados orgânicos da gestão artística e produções nas plataformas de streaming e redes sociais.",
     items: [
       {
         id: "eventos",
