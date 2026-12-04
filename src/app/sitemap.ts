@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://hypeprodutora.vercel.app";
+  "https://djcrsheik.com.br";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

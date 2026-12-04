@@ -22,7 +22,7 @@ const geistMono = localFont({
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://hypeprodutora.vercel.app";
+  "https://djcrsheik.com.br";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
