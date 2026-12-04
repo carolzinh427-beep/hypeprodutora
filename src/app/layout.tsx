@@ -74,7 +74,7 @@ export default function RootLayout({
       <head>
         <link
           rel="preload"
-          href="/videos/preloader-v3.webp"
+          href="/videos/preloader-v4.webp"
           as="image"
           type="image/webp"
           media="(max-width: 767px)"
