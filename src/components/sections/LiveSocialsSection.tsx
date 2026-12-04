@@ -57,8 +57,8 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
       className="py-16 sm:py-24 bg-sheik-black relative overflow-hidden"
     >
       <Script
-        id="elfsight-platform"
-        src="https://elfsightcdn.com/platform.js"
+        id="sociablekit-instagram"
+        src="https://widgets.sociablekit.com/instagram-feed/widget.js"
         strategy="afterInteractive"
       />
       <Script src="https://www.tiktok.com/embed.js" strategy="lazyOnload" />
@@ -112,7 +112,8 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
               <div className="p-3 sm:p-4 bg-sheik-black/45">
                 <div className="rounded-2xl overflow-y-auto bg-white text-neutral-900 min-h-[500px] sm:min-h-[540px] max-h-[640px] p-2 sm:p-3 border border-sheik-purple/30">
                   <div
-                    className={`elfsight-app-${socials.instagramElfsightAppId} w-full`}
+                    className="sk-instagram-feed w-full"
+                    data-embed-id="25733678"
                   />
                 </div>
               </div>
