@@ -33,7 +33,7 @@ export default function LiveSocialsSection({ config }: LiveSocialsSectionProps) 
     },
     {
       name: "Spotify",
-      handle: "Hype Entretenimento",
+      handle: "@crsheikdj",
       href: socials.spotifyUrl,
       Icon: SpotifyIcon,
     },
