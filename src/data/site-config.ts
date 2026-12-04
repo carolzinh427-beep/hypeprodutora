@@ -150,7 +150,7 @@ export const defaultSiteConfig: SiteConfig = {
     highlightNumber: "+ de 2 mil",
     highlightLabel: "pessoas já fizeram parte dessa experiência",
     description:
-      "A label e turnê própria do DJ CR Sheik que reúne convidados especiais, estrutura de alto impacto e uma pista conectada do início ao fim — levando a energia única de cada edição por onde passa.",
+      "A nossa label e turnê própria que reúne convidados especiais, estrutura de alto impacto e uma pista conectada do início ao fim — levando a energia única de cada edição por onde passa.",
   },
   presskit: {
     driveUrl:
