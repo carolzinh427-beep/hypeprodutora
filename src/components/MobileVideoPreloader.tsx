@@ -3,24 +3,39 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const PRELOADER_VIDEO_SRC = "/videos/preloader-v3.mp4";
-// Se o iOS (ex: Modo Economia) bloquear totalmente o autoplay (currentTime === 0), sai suavemente após 2.8s
-const STALL_TIMEOUT_MS = 2800;
-// Limite máximo depois que o vídeo já começou a rodar (garantia contra travamento de fim)
+// Se o aparelho bloquear autoplay (ex: Modo Pouca Energia do iOS), libera o site suavemente sem exibir botão de play
+const STALL_TIMEOUT_MS = 2500;
 const PLAYBACK_MAX_MS = 4500;
+const VIDEO_FADE_IN_MS = 160;
 const VIDEO_FADE_OUT_MS = 550;
 const SITE_FADE_IN_MS = 650;
 
-type Phase = "playing" | "video-fade-out" | "site-fade-in" | "done";
+type Phase =
+  | "buffering"
+  | "playing"
+  | "video-fade-out"
+  | "site-fade-in"
+  | "done";
 
 export default function MobileVideoPreloader() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [phase, setPhase] = useState<Phase>("playing");
+  const [phase, setPhase] = useState<Phase>("buffering");
   const transitioningRef = useRef(false);
   const hasStartedRef = useRef(false);
 
   const startCinemaTransition = useCallback(() => {
     if (transitioningRef.current) return;
     transitioningRef.current = true;
+
+    // Se nunca chegou a mostrar o vídeo, faz fade in direto do site sem atraso extra
+    if (!hasStartedRef.current) {
+      document.body.style.overflow = "";
+      setPhase("site-fade-in");
+      window.setTimeout(() => {
+        setPhase("done");
+      }, SITE_FADE_IN_MS + 50);
+      return;
+    }
 
     // 1. Fade out suave do vídeo para o fundo escuro (#080B14)
     setPhase("video-fade-out");
@@ -59,7 +74,7 @@ export default function MobileVideoPreloader() {
       };
     }
 
-    // Garante todos os atributos exigidos pelo iOS Safari para autoplay silencioso inline
+    // Atributos obrigatórios para autoplay silencioso inline no iOS Safari e Android
     video.defaultMuted = true;
     video.muted = true;
     video.controls = false;
@@ -67,12 +82,14 @@ export default function MobileVideoPreloader() {
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
+    video.removeAttribute("controls");
 
     let playbackCapTimer: number | null = null;
 
     const markStarted = () => {
-      if (hasStartedRef.current) return;
+      if (hasStartedRef.current || transitioningRef.current) return;
       hasStartedRef.current = true;
+      setPhase("playing");
       if (playbackCapTimer === null) {
         playbackCapTimer = window.setTimeout(
           startCinemaTransition,
@@ -84,27 +101,30 @@ export default function MobileVideoPreloader() {
     const tryPlay = () => {
       if (transitioningRef.current || !video) return;
       video.muted = true;
+      video.controls = false;
       if (video.ended) {
         startCinemaTransition();
         return;
       }
-      if (!video.paused) {
+      if (!video.paused && video.currentTime > 0) {
         markStarted();
         return;
       }
       const p = video.play();
       if (p && typeof p.then === "function") {
         p.then(() => {
-          markStarted();
+          if (!video.paused) {
+            markStarted();
+          }
         }).catch(() => {
-          // Aguarda canplay/loadeddata ou stallTimer sem cortar prematuramente
+          // Mantém vídeo invisível (opacity-0) até canplay ou stallTimer — nunca exibe botão de play
         });
       }
     };
 
     const handlePlaying = () => markStarted();
     const handleTimeUpdate = () => {
-      if (video.currentTime > 0.05) {
+      if (video.currentTime > 0.02) {
         markStarted();
       }
     };
@@ -119,15 +139,14 @@ export default function MobileVideoPreloader() {
     video.addEventListener("ended", handleEnded);
     video.addEventListener("error", handleError);
 
-    // Força início do buffer no iOS caso ainda esteja em HAVE_NOTHING
     if (video.readyState === 0) {
       video.load();
     }
     tryPlay();
 
-    // Segurança: se após 2.8s o vídeo nunca conseguiu iniciar (ex: Low Power Mode do iOS), libera o site suavemente
+    // Segurança: se após 2.5s o dispositivo não iniciou o vídeo, revela o site sem exibir play
     const stallTimer = window.setTimeout(() => {
-      if (!hasStartedRef.current && video.currentTime === 0) {
+      if (!hasStartedRef.current) {
         startCinemaTransition();
       }
     }, STALL_TIMEOUT_MS);
@@ -150,7 +169,7 @@ export default function MobileVideoPreloader() {
 
   if (phase === "done") return null;
 
-  const isVideoFading = phase === "video-fade-out" || phase === "site-fade-in";
+  const isVideoVisible = phase === "playing";
   const isBackdropFading = phase === "site-fade-in";
 
   return (
@@ -163,6 +182,7 @@ export default function MobileVideoPreloader() {
           : "opacity-100 pointer-events-auto"
       }`}
     >
+      {/* Vídeo só fica visível (opacity-100) após estar efetivamente rodando — zero chance de piscar botão de play/pause */}
       <video
         ref={videoRef}
         autoPlay
@@ -171,13 +191,20 @@ export default function MobileVideoPreloader() {
         preload="auto"
         disablePictureInPicture
         disableRemotePlayback
-        style={{ transitionDuration: `${VIDEO_FADE_OUT_MS}ms` }}
+        style={{
+          transitionDuration: `${
+            isVideoVisible ? VIDEO_FADE_IN_MS : VIDEO_FADE_OUT_MS
+          }ms`,
+        }}
         className={`no-native-controls w-full h-full object-cover object-center pointer-events-none select-none transition-opacity ease-out ${
-          isVideoFading ? "opacity-0" : "opacity-100"
+          isVideoVisible ? "opacity-100" : "opacity-0"
         }`}
       >
         <source src={PRELOADER_VIDEO_SRC} type="video/mp4" />
       </video>
+
+      {/* Camada transparente que bloqueia qualquer toque de pausar/abrir controles nativos */}
+      <div className="absolute inset-0 z-10" aria-hidden="true" />
     </div>
   );
 }
