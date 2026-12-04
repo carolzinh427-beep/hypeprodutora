@@ -19,8 +19,8 @@ export default function LabelSection({ config }: LabelSectionProps) {
       className="py-16 sm:py-24 bg-sheik-black relative overflow-hidden"
     >
       <Script
-        id="elfsight-platform"
-        src="https://elfsightcdn.com/platform.js"
+        id="sociablekit-instagram"
+        src="https://widgets.sociablekit.com/instagram-feed/widget.js"
         strategy="afterInteractive"
       />
 
@@ -135,8 +135,8 @@ export default function LabelSection({ config }: LabelSectionProps) {
               <div className="p-3 sm:p-4 bg-sheik-black/45">
                 <div className="rounded-2xl overflow-hidden bg-white text-neutral-900 p-2 sm:p-3 border border-sheik-purple/30">
                   <div
-                    className={`elfsight-app-${label.elfsightAppId} w-full`}
-                    data-elfsight-app-lazy
+                    className="sk-instagram-feed w-full"
+                    data-embed-id="25733687"
                   />
                 </div>
               </div>
