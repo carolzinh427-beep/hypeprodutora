@@ -1,205 +1,31 @@
-"use client";
+/**
+ * Preloader mobile 100% em HTML servidor + script inline síncrono (Server Component).
+ * - Inicia no instante exato em que o HTML começa a carregar (0ms, sem esperar bundle JS/React).
+ * - Preserva atributos literais `muted playsinline webkit-playsinline` desde o byte 0 (iOS Safari + Android).
+ * - Só revela o vídeo no quadro 0.00s quando `playing` dispara (zero botão de play/pause, nunca cortado na metade).
+ * - Faz fade out suave (550ms) ao terminar e fade in do site (650ms).
+ */
+const PRELOADER_VIDEO_HTML = `<video id="hype-preloader-video" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback style="opacity:0;transition:opacity 100ms ease-out;" class="no-native-controls w-full h-full object-cover object-center pointer-events-none select-none"><source src="/videos/preloader-v3.mp4" type="video/mp4" /></video>`;
 
-import { useCallback, useEffect, useRef, useState } from "react";
-
-const PRELOADER_VIDEO_SRC = "/videos/preloader-v3.mp4";
-// Se o aparelho bloquear autoplay (ex: Modo Pouca Energia do iOS), libera o site suavemente sem exibir botão de play
-const STALL_TIMEOUT_MS = 3000;
-const PLAYBACK_MAX_MS = 5000;
-const VIDEO_FADE_IN_MS = 80;
-const VIDEO_FADE_OUT_MS = 550;
-const SITE_FADE_IN_MS = 650;
-
-type Phase =
-  | "buffering"
-  | "playing"
-  | "video-fade-out"
-  | "site-fade-in"
-  | "done";
+const PRELOADER_BOOT_SCRIPT = `(function(){try{var o=document.getElementById('hype-preloader');var v=document.getElementById('hype-preloader-video');if(!o||!v)return;var isMobile=window.matchMedia('(max-width: 767px)').matches;var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!isMobile||reduced){o.style.display='none';return;}var done=false;var started=false;var capTimer=null;document.body.style.overflow='hidden';v.defaultMuted=true;v.muted=true;v.controls=false;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.removeAttribute('controls');function finish(){if(done)return;done=true;if(capTimer)clearTimeout(capTimer);if(!started){document.body.style.overflow='';o.style.transition='opacity 500ms ease-out';o.style.opacity='0';o.style.pointerEvents='none';setTimeout(function(){o.style.display='none';},550);return;}v.style.transition='opacity 550ms ease-out';v.style.opacity='0';setTimeout(function(){document.body.style.overflow='';o.style.transition='opacity 650ms ease-out';o.style.opacity='0';o.style.pointerEvents='none';},550);setTimeout(function(){o.style.display='none';},1250);}function markStarted(){if(started||done)return;started=true;v.style.opacity='1';capTimer=setTimeout(finish,4800);}function tryPlay(){if(started||done)return;v.muted=true;v.controls=false;try{if(v.readyState>=1&&v.currentTime>0.15)v.currentTime=0;}catch(e){}var p=v.play();if(p&&typeof p.then==='function'){p.then(function(){if(!v.paused)markStarted();}).catch(function(){});}}v.addEventListener('loadedmetadata',tryPlay);v.addEventListener('loadeddata',tryPlay);v.addEventListener('canplay',tryPlay);v.addEventListener('playing',markStarted);v.addEventListener('ended',finish);v.addEventListener('error',finish);if(v.readyState===0){v.load();}tryPlay();setTimeout(function(){if(!started)finish();},2600);}catch(e){var el=document.getElementById('hype-preloader');if(el)el.style.display='none';document.body.style.overflow='';}})();`;
 
 export default function MobileVideoPreloader() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [phase, setPhase] = useState<Phase>("buffering");
-  const transitioningRef = useRef(false);
-  const hasStartedRef = useRef(false);
-
-  const startCinemaTransition = useCallback(() => {
-    if (transitioningRef.current) return;
-    transitioningRef.current = true;
-
-    if (!hasStartedRef.current) {
-      document.body.style.overflow = "";
-      setPhase("site-fade-in");
-      window.setTimeout(() => {
-        setPhase("done");
-      }, SITE_FADE_IN_MS + 50);
-      return;
-    }
-
-    // 1. Fade out suave do vídeo completo para o fundo escuro (#080B14)
-    setPhase("video-fade-out");
-
-    // 2. Fade in suave revelando o site
-    window.setTimeout(() => {
-      document.body.style.overflow = "";
-      setPhase("site-fade-in");
-    }, VIDEO_FADE_OUT_MS);
-
-    // 3. Desmonta completamente do DOM
-    window.setTimeout(() => {
-      setPhase("done");
-    }, VIDEO_FADE_OUT_MS + SITE_FADE_IN_MS + 50);
-  }, []);
-
-  useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 767px)");
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (!mobileQuery.matches || reducedMotion) {
-      setPhase("done");
-      return;
-    }
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const video = videoRef.current;
-    if (!video) {
-      startCinemaTransition();
-      return () => {
-        document.body.style.overflow = prevOverflow;
-      };
-    }
-
-    // Atributos obrigatórios para autoplay silencioso inline no iOS Safari e Android
-    video.defaultMuted = true;
-    video.muted = true;
-    video.controls = false;
-    video.playsInline = true;
-    video.setAttribute("muted", "");
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
-    video.removeAttribute("controls");
-
-    let playbackCapTimer: number | null = null;
-    let rewound = false;
-
-    const markStarted = () => {
-      if (hasStartedRef.current || transitioningRef.current) return;
-      hasStartedRef.current = true;
-      setPhase("playing");
-      if (playbackCapTimer === null) {
-        playbackCapTimer = window.setTimeout(
-          startCinemaTransition,
-          PLAYBACK_MAX_MS
-        );
-      }
-    };
-
-    const startFromBeginning = () => {
-      if (transitioningRef.current || hasStartedRef.current || !video) return;
-      video.muted = true;
-      video.controls = false;
-
-      // Garante que o vídeo sempre comece do quadro 0 (0.00s) antes de aparecer na tela
-      if (!rewound && video.readyState >= 1) {
-        try {
-          video.currentTime = 0;
-          rewound = true;
-        } catch {
-          // Ignora se ainda não puder fazer seek
-        }
-      }
-
-      const p = video.play();
-      if (p && typeof p.then === "function") {
-        p.then(() => {
-          if (!video.paused) {
-            markStarted();
-          }
-        }).catch(() => {
-          // Aguarda loadeddata/canplay ou stallTimer sem exibir botão de play
-        });
-      }
-    };
-
-    const handlePlaying = () => markStarted();
-    const handleEnded = () => startCinemaTransition();
-    const handleError = () => startCinemaTransition();
-
-    video.addEventListener("loadedmetadata", startFromBeginning);
-    video.addEventListener("loadeddata", startFromBeginning);
-    video.addEventListener("canplay", startFromBeginning);
-    video.addEventListener("playing", handlePlaying);
-    video.addEventListener("ended", handleEnded);
-    video.addEventListener("error", handleError);
-
-    if (video.readyState === 0) {
-      video.load();
-    } else {
-      startFromBeginning();
-    }
-
-    const stallTimer = window.setTimeout(() => {
-      if (!hasStartedRef.current) {
-        startCinemaTransition();
-      }
-    }, STALL_TIMEOUT_MS);
-
-    return () => {
-      window.clearTimeout(stallTimer);
-      if (playbackCapTimer !== null) {
-        window.clearTimeout(playbackCapTimer);
-      }
-      video.removeEventListener("loadedmetadata", startFromBeginning);
-      video.removeEventListener("loadeddata", startFromBeginning);
-      video.removeEventListener("canplay", startFromBeginning);
-      video.removeEventListener("playing", handlePlaying);
-      video.removeEventListener("ended", handleEnded);
-      video.removeEventListener("error", handleError);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [startCinemaTransition]);
-
-  if (phase === "done") return null;
-
-  const isVideoVisible = phase === "playing";
-  const isBackdropFading = phase === "site-fade-in";
-
   return (
-    <div
-      role="presentation"
-      style={{ transitionDuration: `${SITE_FADE_IN_MS}ms` }}
-      className={`md:hidden fixed inset-0 z-[100] h-viewport w-screen overflow-hidden bg-sheik-black transition-opacity ease-out select-none ${
-        isBackdropFading
-          ? "opacity-0 pointer-events-none"
-          : "opacity-100 pointer-events-auto"
-      }`}
-    >
-      {/* Pré-carrega em silêncio e só inicia a partir do 0.00s quando visível — vídeo 100% completo sem play/pause */}
-      <video
-        ref={videoRef}
-        muted
-        playsInline
-        preload="auto"
-        disablePictureInPicture
-        disableRemotePlayback
-        style={{
-          transitionDuration: `${
-            isVideoVisible ? VIDEO_FADE_IN_MS : VIDEO_FADE_OUT_MS
-          }ms`,
-        }}
-        className={`no-native-controls w-full h-full object-cover object-center pointer-events-none select-none transition-opacity ease-out ${
-          isVideoVisible ? "opacity-100" : "opacity-0"
-        }`}
+    <>
+      <div
+        id="hype-preloader"
+        role="presentation"
+        suppressHydrationWarning
+        className="md:hidden fixed inset-0 z-[100] h-viewport w-screen overflow-hidden bg-sheik-black select-none"
       >
-        <source src={PRELOADER_VIDEO_SRC} type="video/mp4" />
-      </video>
-
-      {/* Camada transparente que impede qualquer toque de pausar/exibir controles */}
-      <div className="absolute inset-0 z-10" aria-hidden="true" />
-    </div>
+        <div
+          className="w-full h-full"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: PRELOADER_VIDEO_HTML }}
+        />
+        <div className="absolute inset-0 z-10" aria-hidden="true" />
+      </div>
+      <script dangerouslySetInnerHTML={{ __html: PRELOADER_BOOT_SCRIPT }} />
+    </>
   );
 }
